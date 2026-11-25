@@ -35,6 +35,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
 .mono{font-family:var(--mono)}
 .ref{font-family:var(--mono);font-size:.68em;vertical-align:super;line-height:0;text-decoration:none;margin-left:1px;color:var(--muted)}
 .ref:hover{color:var(--blue)}
+.ref + .ref::before{content:',';margin-right:1px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none !important;animation:none !important}}
 
 /* ── top bar ── */
@@ -317,6 +318,27 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
 .ser-chip .n{font-family:var(--mono);font-size:12px;opacity:.6}
 .sp-cap .sr{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--ink2)}
 
+
+/* VI — shelf scrubber */
+.spines{cursor:grab;scroll-behavior:auto}
+.spines.dragging{cursor:grabbing;user-select:none}
+.spines.dragging .sp{pointer-events:none}
+.scrub{position:relative;max-width:1100px;margin:8px auto 28px;padding:0 8px}
+.scrub-ticks{display:flex;gap:1px;height:22px;align-items:flex-end;padding:0 9px}
+.scrub-ticks i{flex:1;min-width:0;height:12px;background:var(--c,#9AA1AD);border-radius:1px;opacity:.55;transition:height .2s,opacity .2s}
+.scrub-ticks i.note{height:7px}
+.scrub-ticks i.on{height:22px;opacity:1}
+#ix1range{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:2px 0 0;cursor:pointer}
+#ix1range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--ink)}
+#ix1range::-moz-range-track{height:4px;border-radius:2px;background:var(--ink)}
+#ix1range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--orange);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--ink);margin-top:-9px}
+#ix1range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--orange);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--ink)}
+#ix1range:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:6px}
+.scrub-years{position:relative;height:18px;margin:0 9px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.scrub-years span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.scrub-years span::before{content:'';position:absolute;left:50%;top:-6px;width:1px;height:5px;background:var(--rule)}
+.scrub-hint{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
+@media (hover:none){.scrub-hint{display:none}}
 /* VII — mirror strips */
 .strips{border-top:2px solid var(--ink)}
 .strip{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(120px,230px);gap:6px 24px;align-items:center;width:100%;padding:14px 8px;border-bottom:1px solid var(--rule)}
@@ -501,7 +523,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
   <svg id="mirror" viewBox="0 0 1344 690" role="img" aria-label="Mirror chart: above a horizontal line, OECD publications about Croatia stacked by year; below it, Croatian-authored articles cited by the OECD stacked by year. Curves cross the line wherever a publication about Croatia cites one of the articles."></svg>
   <div class="mirror-note">Each curve is a citation: a publication above the line citing a Croatian article below it. Articles published before 1985 are gathered at the left edge. Source: Overton export, 25 February 2026.<a class="ref" href="#s25">25</a></div>
 
-  <p class="sentence">The OECD has published <b class="b" id="sPub">79</b> titles about Croatia. <b class="b" id="sPpl">116 people</b> from Croatia are named in <b class="b" id="sPplPub">19</b> of them. Looking the other way, <b class="o">398 OECD documents</b> cite <b class="o" id="sArt">316</b> articles by Croatian authors — and <b class="o" id="sOut">232</b> of those are cited only in publications about other countries.</p>
+  <p class="sentence">The OECD has published <b class="b" id="sPub">79</b> titles about Croatia. <b class="b" id="sPpl">116 people</b> from Croatia are named in <b class="b" id="sPplPub">19</b> of them. Looking the other way, <b class="o" id="sDocs">310 OECD documents</b> cite <b class="o" id="sArt">316</b> articles with Croatian authors, and <b class="o" id="sOut">232</b> of those articles are cited only in publications about other countries.</p>
 </section>
 
 <!-- I -->
@@ -510,7 +532,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     <div class="room-num">I</div>
     <div><div class="room-kicker">Room I · Context</div><h2>What the OECD is, and why it matters for Croatia</h2></div>
   </div>
-  <p class="room-lead">The Organisation for Economic Co-operation and Development is among the most influential international bodies shaping public policy. Its statistical, analytical and normative output reaches education, health, economic and research policy in member countries and in candidates — Croatia among them.</p>
+  <p class="room-lead">The Organisation for Economic Co-operation and Development is an intergovernmental organisation of mostly high-income countries. It collects comparable statistics, reviews its members' policies and adopts recommendations. These are not legally binding: the OECD works mainly through comparison and peer pressure.<a class="ref" href="#s26">26</a> Its data and reviews are widely used in education, health, economic and research policy, both in member countries and in candidates such as Croatia.</p>
 
   <div class="facts">
     <div class="fact">
@@ -520,36 +542,42 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     </div>
     <div class="fact">
       <div class="fact-n">38</div><div class="fact-l">Member countries</div>
-      <p>Developed democracies with market economies; official languages English and French.<a class="ref" href="#s1">1</a></p>
-      <details><summary>More</summary>The latest accession was Costa Rica in 2021. Several candidate countries are in ongoing accession reviews, including Croatia, Argentina, Brazil, Bulgaria, Peru and Romania.</details>
+      <p>Members commit to democracy and a market economy, but differ widely in size and income, from the United States to Colombia and Türkiye. Official languages: English and French.<a class="ref" href="#s1">1</a></p>
+      <details><summary>More</summary>The latest country to join was Costa Rica, in May 2021. Eight countries are in accession talks: Argentina, Brazil, Bulgaria, Croatia, Indonesia, Peru, Romania and Thailand.<a class="ref" href="#s1">1</a></details>
     </div>
     <div class="fact">
-      <div class="fact-n">1,250+</div><div class="fact-l">Titles a year</div>
-      <p>Alongside more than 500 major reports and country surveys and over 5 billion data points annually.<a class="ref" href="#s2">2</a><a class="ref" href="#s3">3</a></p>
-      <details><summary>More</summary>Since July 2024, all new publications carry a CC BY 4.0 licence. The OECD Data Explorer replaced OECD.Stat as the primary statistical platform.</details>
+      <div class="fact-n">300+</div><div class="fact-l">Committees and working groups</div>
+      <p>Officials from member countries meet in more than 300 committees, expert and working groups, where data, policies and draft reports are discussed.<a class="ref" href="#s4">4</a></p>
+      <details><summary>More</summary>Since 1 July 2024 OECD data and publications are free to access, and new publications are published by default under a CC BY 4.0 licence. OECD.Stat now redirects to the OECD Data Explorer.<a class="ref" href="#s33">33</a></details>
     </div>
+  </div>
+
+  <div class="aside" style="margin-top:48px">
+    <strong>A critical note</strong>
+    The OECD's influence rests on rankings, comparisons and peer review, and the same tools draw criticism. In 2014, nearly 100 academics warned in an open letter that PISA league tables push countries towards more standardised testing and short-term reforms.<a class="ref" href="#s27">27</a> The OECD's work programme is set and funded by its member governments, and its recommendations reflect what they can agree on. OECD reports are an authoritative source, but not a neutral one.
   </div>
 
   <div class="split-text">
     <h3>Croatia and the OECD: the road in</h3>
     <div>
       <p>Accession discussions were opened on 25 January 2022 by decision of the OECD Council, and the accession Roadmap (C/MIN(2022)23/FINAL) was adopted at the Ministerial Council on 10 June 2022.<a class="ref" href="#s21">21</a><a class="ref" href="#s22">22</a></p>
-      <p>The process runs through in-depth reviews in up to 25 technical committees, which assess how far legislation, policy and practice align with OECD standards — from education and health to the judiciary, corporate governance and innovation policy.<a class="ref" href="#s22">22</a></p>
-      <div class="status">The status in this exhibition reflects the position as of 2026.</div>
+      <p>Croatia's laws, policies and practices are reviewed by 25 OECD committees, from education and health to corporate governance and anti-bribery. Each committee must give a positive opinion before the Council can decide, unanimously, to invite a country to join.<a class="ref" href="#s28">28</a><a class="ref" href="#s32">32</a></p>
+      <p>According to the Government, Croatia has met the conditions in 21 of the 25 committees and in all 26 subcommittees. The reform of state-owned enterprises was one of the last open issues.<a class="ref" href="#s31">31</a><a class="ref" href="#s32">32</a></p>
+      <div class="status">Status checked in November 2026: Croatia has not yet been invited to join the OECD.</div>
     </div>
   </div>
 
   <div class="tl" tabindex="0" aria-label="Timeline, scrolls sideways">
     <div class="tl-in">
-      <div class="tl-e"><div class="tl-dot"></div><div class="tl-y">1994</div><div class="tl-t">Prime Minister Valentić states Croatia's intention to seek OECD membership.</div></div>
-      <div class="tl-e"><div class="tl-dot"></div><div class="tl-y">2006</div><div class="tl-t">Croatia takes part in the PISA survey for the first time.</div></div>
-      <div class="tl-e"><div class="tl-dot"></div><div class="tl-y">2012</div><div class="tl-t">Croatia begins reporting development assistance (ODA) to the OECD.</div></div>
-      <div class="tl-e"><div class="tl-dot"></div><div class="tl-y">2017</div><div class="tl-t">Formal letter of intent submitted on 25 January.<a class="ref" href="#s22">22</a></div></div>
+      <div class="tl-e"><div class="tl-dot"></div><div class="tl-y">2006</div><div class="tl-t">Croatia takes part in the PISA survey for the first time.<a class="ref" href="#s34">34</a></div></div>
+      <div class="tl-e"><div class="tl-dot"></div><div class="tl-y">25 Jan 2017</div><div class="tl-t">The Prime Minister sends the OECD a formal request for membership.<a class="ref" href="#s28">28</a></div></div>
+      <div class="tl-e"><div class="tl-dot"></div><div class="tl-y">2017</div><div class="tl-t">Slovenia withholds support for Croatia's bid, citing the border arbitration dispute, and the process stalls.<a class="ref" href="#s29">29</a></div></div>
       <div class="tl-e key"><div class="tl-dot"></div><div class="tl-y">25 Jan 2022</div><div class="tl-t">The Council opens accession discussions with Croatia, Argentina, Brazil, Bulgaria, Peru and Romania.<a class="ref" href="#s21">21</a></div></div>
       <div class="tl-e key"><div class="tl-dot"></div><div class="tl-y">10 Jun 2022</div><div class="tl-t">The accession Roadmap is adopted at the OECD Ministerial Council.<a class="ref" href="#s21">21</a></div></div>
-      <div class="tl-e"><div class="tl-dot"></div><div class="tl-y">Sep 2023</div><div class="tl-t">The first OECD report on Croatia is presented in Zagreb.<a class="ref" href="#s23">23</a></div></div>
-      <div class="tl-e"><div class="tl-dot"></div><div class="tl-y">2024</div><div class="tl-t">Croatia becomes a participant in the Development Assistance Committee, from September 2024.</div></div>
-      <div class="tl-e key"><div class="tl-dot"></div><div class="tl-y">Jan 2026</div><div class="tl-t">The second <em>Economic Survey</em> is presented in Zagreb; the technical phase of accession is described as nearing completion.<a class="ref" href="#s24">24</a></div></div>
+      <div class="tl-e"><div class="tl-dot"></div><div class="tl-y">Nov 2022</div><div class="tl-t">Technical reviews begin in 25 OECD committees.<a class="ref" href="#s28">28</a></div></div>
+      <div class="tl-e"><div class="tl-dot"></div><div class="tl-y">21 Sep 2023</div><div class="tl-t">The first OECD <em>Economic Survey</em> of Croatia is published.<a class="ref" href="#s28">28</a></div></div>
+      <div class="tl-e key"><div class="tl-dot"></div><div class="tl-y">30 Jan 2026</div><div class="tl-t">The second <em>Economic Survey</em> is presented to the Government; 20 of 25 committees have given positive opinions.<a class="ref" href="#s30">30</a></div></div>
+      <div class="tl-e"><div class="tl-dot"></div><div class="tl-y">2026</div><div class="tl-t">The Government reports conditions met in 21 of 25 committees. The Council's invitation is still pending.<a class="ref" href="#s31">31</a></div></div>
     </div>
   </div>
 </section>
@@ -560,7 +588,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     <div class="room-num">II</div>
     <div><div class="room-kicker">Room II · Information ecosystem</div><h2>Publications and databases that matter for Croatia</h2></div>
   </div>
-  <p class="room-lead">An overview of the key resources by theme. A note on platforms first: OECD iLibrary ran from July 2010 to July 2024, when a publications website replaced it and the OECD Data Explorer replaced OECD.Stat.<a class="ref" href="#s18">18</a><a class="ref" href="#s16">16</a> Older links still resolve, but they lead to archived material.</p>
+  <p class="room-lead">An overview of the key resources by theme. A note on platforms first: in July 2024 the OECD made its data and publications free to access. OECD iLibrary (2010–2024) was replaced by publication pages on oecd.org, and OECD.Stat by the OECD Data Explorer.<a class="ref" href="#s18">18</a><a class="ref" href="#s33">33</a> Old iLibrary links and DOIs redirect to oecd.org, but some formats, such as separate chapter pages and EPUB editions, are no longer offered.</p>
 
   <div class="tabs" role="group" aria-label="Filter resources">
     <button class="tab" type="button" data-f="all" aria-pressed="true">All</button>
@@ -573,19 +601,19 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     <div class="hold" data-c="statistics">
       <div class="hold-code">PUB</div>
       <div><div class="hold-name">OECD Publications</div><div class="hold-type">Central catalogue</div></div>
-      <div><div class="hold-desc">Successor to iLibrary since July 2024. All reports, working papers and policy papers, freely available without subscription.</div><div class="hold-tags">Free · <b>Open access</b> · DOI 10.1787</div></div>
+      <div><div class="hold-desc">Successor to iLibrary since July 2024. Reports, working papers and policy papers, free to read and download without a subscription.<a class="ref" href="#s33">33</a></div><div class="hold-tags">Free · <b>Open access</b> · DOI 10.1787</div></div>
       <a class="hold-link" href="https://www.oecd.org/en/publications.html" target="_blank" rel="noopener">oecd.org/en/publications ↗</a>
     </div>
     <div class="hold" data-c="statistics">
       <div class="hold-code">DE</div>
       <div><div class="hold-name">OECD Data Explorer</div><div class="hold-type">Statistical platform</div></div>
-      <div><div class="hold-desc">Replaced OECD.Stat in July 2024; built on the SDMX standard. Alongside the interface there is a free RESTful API for scripted analysis in R or Python.</div><div class="hold-tags">SDMX API · CSV / XLSX · <b>Free</b></div></div>
+      <div><div class="hold-desc">Replaced OECD.Stat in July 2024; built on the SDMX standard. Alongside the interface there is a free API for scripted analysis in R or Python, subject to usage limits.<a class="ref" href="#s17">17</a></div><div class="hold-tags">SDMX API · CSV / XLSX · <b>Free</b></div></div>
       <a class="hold-link" href="https://data-explorer.oecd.org" target="_blank" rel="noopener">data-explorer.oecd.org ↗</a>
     </div>
     <div class="hold" data-c="education">
       <div class="hold-code">PISA</div>
-      <div><div class="hold-name">PISA</div><div class="hold-type">Three-year cycle</div></div>
-      <div><div class="hold-desc">Programme for International Student Assessment — measuring literacy among 15-year-olds. Croatia has taken part regularly since 2006.</div><div class="hold-tags">Education · <b>Croatia participates</b> · Microdata</div></div>
+      <div><div class="hold-name">PISA</div><div class="hold-type">Every three years until 2025, then every four</div></div>
+      <div><div class="hold-desc">Programme for International Student Assessment, which tests 15-year-olds in reading, mathematics and science. Croatia has taken part since 2006. Its country rankings get the most attention, and they are also the most criticised part of PISA.<a class="ref" href="#s34">34</a><a class="ref" href="#s27">27</a></div><div class="hold-tags">Education · <b>Croatia participates</b> · Microdata</div></div>
       <a class="hold-link" href="https://www.oecd.org/en/about/programmes/pisa.html" target="_blank" rel="noopener">oecd.org/pisa ↗</a>
     </div>
     <div class="hold" data-c="education">
@@ -597,13 +625,13 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     <div class="hold" data-c="health">
       <div class="hold-code">HaG</div>
       <div><div class="hold-name">Health at a Glance</div><div class="hold-type">Biennial report</div></div>
-      <div><div class="hold-desc">Comparative analysis of health systems, outcomes and policy. The European edition includes country profiles, Croatia among them.</div><div class="hold-tags">Health · Country profiles · <b>Croatian data</b></div></div>
+      <div><div class="hold-desc">Comparative indicators on health and health systems. Croatia's own country health profiles are published separately every two years in the <em>State of Health in the EU</em> series, prepared with the European Commission and the European Observatory on Health Systems and Policies.<a class="ref" href="#s35">35</a></div><div class="hold-tags">Health · Indicators · <b>Croatian profiles in a separate series</b></div></div>
       <a class="hold-link" href="https://www.oecd.org/en/topics/health.html" target="_blank" rel="noopener">Topic: health ↗</a>
     </div>
     <div class="hold" data-c="innovation">
       <div class="hold-code">MSTI</div>
       <div><div class="hold-name">MSTI database</div><div class="hold-type">Statistical database</div></div>
-      <div><div class="hold-desc">Main Science and Technology Indicators — R&amp;D spending, researcher counts, patents and innovation activity. The core source for science policy analysis.</div><div class="hold-tags">R&amp;D · Innovation · Funding</div></div>
+      <div><div class="hold-desc">Main Science and Technology Indicators: R&amp;D spending, researcher counts, patents and innovation activity. A standard source for comparing countries, but coverage of non-members is limited, so check whether Croatian data are included.</div><div class="hold-tags">R&amp;D · Innovation · Funding</div></div>
       <a class="hold-link" href="https://www.oecd.org/en/topics/science-technology-and-innovation.html" target="_blank" rel="noopener">Topic: science and innovation ↗</a>
     </div>
   </div>
@@ -621,8 +649,8 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
   </div>
   <p class="room-lead">The Council, more than 300 committees and the Secretariat together determine what comes out: analysis is planned, initiated, reviewed and eventually declassified.<a class="ref" href="#s4">4</a></p>
   <div class="proc">
-    <div class="proc-s"><div class="proc-n">01</div><h4>Drafting in the Secretariat</h4><p>The responsible directorate writes the draft under the programme of work approved by the Council. The Secretariat numbers some 3,300 staff across directorates reporting to the Secretary-General.<a class="ref" href="#s4">4</a></p></div>
-    <div class="proc-s"><div class="proc-n">02</div><h4>Discussion in committee</h4><p>Committees cover the same fields as government ministries and take decisions by consensus. This is precisely the stage at which member states can shape the wording.<a class="ref" href="#s4">4</a></p></div>
+    <div class="proc-s"><div class="proc-n">01</div><h4>Drafting in the Secretariat</h4><p>The responsible directorate writes the draft under the programme of work approved by the Council. The Secretariat has about 3,300 staff, according to the OECD, in directorates reporting to the Secretary-General.<a class="ref" href="#s4">4</a></p></div>
+    <div class="proc-s"><div class="proc-n">02</div><h4>Discussion in committee</h4><p>Committees bring together officials from member countries and cover much the same fields as government ministries. At this stage member states can shape the wording. The Council, the OECD's top body, takes its decisions by consensus.<a class="ref" href="#s4">4</a></p></div>
     <div class="proc-s"><div class="proc-n">03</div><h4>Declassification</h4><p>The committee formally clears the text for the public. Example: the <em>2023 OECD Digital Government Index</em> was declassified by the Public Governance Committee on 19 January 2024.<a class="ref" href="#s6">6</a> Released material keeps its original reference, such as <code>TAD/TC/WP(2015)18/FINAL</code>, which lets you retrieve the source document in the official documents system.<a class="ref" href="#s7">7</a><a class="ref" href="#s8">8</a></p></div>
     <div class="proc-s"><div class="proc-n">04</div><h4>Release, with a caveat</h4><p>Unless otherwise stated, material is issued under the responsibility of the Secretary-General and does not necessarily reflect the official views of member countries.<a class="ref" href="#s5">5</a> Working papers add that they present preliminary results and are published to stimulate discussion.</p></div>
   </div>
@@ -632,7 +660,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     <h4>When the review is the book</h4>
     <div>
       <p>The Economic and Development Review Committee sits at the core of the peer review mechanism. Each economy is examined about every two years: the Committee designates two lead examiners, a Secretariat draft serves as the basis for discussion, the text is revised <strong>in consultation with the country under review</strong> after the plenary session, and the Committee then approves it by consensus.<a class="ref" href="#s9">9</a></p>
-      <p>The <em>Economic Surveys of Croatia</em> of 2023 and 2026 came through exactly this route. Worth keeping in mind when such a report is cited as an independent external assessment.</p>
+      <p>Because the text is revised in consultation with the country under review, an <em>Economic Survey</em> is best read as a negotiated assessment rather than a fully independent external audit. This is worth keeping in mind when the <em>Economic Surveys of Croatia</em> (2023, 2026) are quoted as the OECD's verdict.</p>
     </div>
   </div>
 </div>
@@ -649,8 +677,9 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
       <div class="lic-k">Before · legacy regime</div>
       <h3>Permission on request, with exceptions</h3>
       <ul>
-        <li class="no"><span class="m">✕</span><span>Commercial translation requires authorisation (comrights@oecd.org)</span></li>
-        <li class="yes"><span class="m">✓</span><span>Where granted, authorisation is free of charge and non-exclusive</span></li>
+        <li class="yes"><span class="m">✓</span><span>Translation for non-commercial purposes allowed without express authorisation</span></li>
+        <li class="no"><span class="m">✕</span><span>Commercial translation by request on an OECD form; no exclusive rights granted</span></li>
+        <li class="no"><span class="m">✕</span><span>Larger extracts of publications and working papers: authorisation through the Copyright Clearance Center</span></li>
         <li class="warn"><span class="m">!</span><span>Some older material was already under Creative Commons licences — check the copyright notice</span></li>
         <li class="warn"><span class="m">!</span><span>PISA products — reports, questionnaires, questions and sample tasks — were under CC BY-NC-SA 3.0 IGO</span></li>
         <li class="no"><span class="m">✕</span><span>IEA material has its own regime: logos and visual identity require written permission</span></li>
@@ -675,7 +704,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
   </div>
   <div class="aside">
     <strong>Rule of thumb for the desk</strong>
-    Check the year of publication first, then the copyright page inside the PDF. The regime is set by the date of publication, not the date of download: material first published before 2024 and reposted since keeps the regime of its original release.<a class="ref" href="#s11">11</a>
+    Check the copyright notice inside the publication itself: it states which licence applies. For works published before July 2024 it may still show the earlier terms, so the date of publication is a good first clue, but the notice in the work decides.<a class="ref" href="#s11">11</a><a class="ref" href="#s33">33</a>
   </div>
 </section>
 
@@ -688,7 +717,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
   <p class="room-lead">Four typical scenarios in research and policy work — testing hypotheses, benchmarking policy, arguing a case in policy processes, and mediating access. The examples are illustrative.</p>
   <div class="rows">
     <div class="row"><div class="row-n">01</div><div><div class="row-k">Academic researchers</div><h3>Comparative policy analysis</h3></div><div><p>OECD data supports cross-country studies, longitudinal trend analysis and tests of how well particular policy approaches work.</p><div class="via">via Data Explorer · MSTI · Education at a Glance</div></div></div>
-    <div class="row"><div class="row-n">02</div><div><div class="row-k">Policy makers</div><h3>Benchmarking and borrowing good practice</h3></div><div><p>Ministries and agencies use OECD reviews and recommendations as external legitimation for reform and as comparison with member practice. The recommendations are not legally binding.<a class="ref" href="#s26">26</a></p><div class="via">via Economic Surveys · Going for Growth · Policy Briefs</div></div></div>
+    <div class="row"><div class="row-n">02</div><div><div class="row-k">Policy makers</div><h3>Benchmarking and policy borrowing</h3></div><div><p>Ministries and agencies use OECD reviews and recommendations as external legitimation for reform and as comparison with member practice. The recommendations are not legally binding.<a class="ref" href="#s26">26</a></p><div class="via">via Economic Surveys · Going for Growth · Policy Briefs</div></div></div>
     <div class="row"><div class="row-n">03</div><div><div class="row-k">Institutes and think tanks</div><h3>Policy analysis and advocacy</h3></div><div><p>Organisations such as IRMO use OECD data to position recommendations, contextualise research and communicate with decision makers.</p><div class="via">via Data Explorer · Better Life Index · STI Outlook</div></div></div>
     <div class="row"><div class="row-n">04</div><div><div class="row-k">Librarians and information specialists</div><h3>Knowledge management and information literacy</h3></div><div><p>The library teaches users the sources, organises access, advises on licensing and citation, and supports work with the API and statistical databases.</p><div class="via">via OECD API · Overton · CROSBI / DABAR</div></div></div>
   </div>
@@ -726,6 +755,12 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     <button class="sp-nav prev" type="button" id="ix1prev" aria-label="Previous publication"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
     <div class="spines" id="ix1left" tabindex="0" aria-label="Shelf of publications. Use the left and right arrow keys to move along it."></div>
     <button class="sp-nav next" type="button" id="ix1next" aria-label="Next publication"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="scrub" id="ix1scrub">
+    <div class="scrub-ticks" id="ix1ticks" aria-hidden="true"></div>
+    <input type="range" id="ix1range" min="0" max="0" step="1" value="0" aria-label="Move along the shelf">
+    <div class="scrub-years" id="ix1years" aria-hidden="true"></div>
+    <div class="scrub-hint">Drag the slider, drag the shelf, or swipe sideways to browse</div>
   </div>
   <div class="sp-cap" id="ix1cap" aria-live="polite"></div>
   <div class="zoom" id="zoom" aria-hidden="true"><img alt="" data-pin-nopin="true"><div></div></div>
@@ -778,29 +813,33 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     <div class="room-num">VIII</div>
     <div><div class="room-kicker">Room VIII · Interpretation</div><h2>Gaps and openings: what the data tells us</h2></div>
   </div>
-  <p class="room-lead">The analysis reveals not only where Croatian scholarship is present in OECD documents, but where it is systematically absent — and what that means for the research community and for policy actors.</p>
+  <p class="room-lead">The data shows where Croatian scholarship appears in OECD documents. It cannot show what is missing, or why. The points below are readings of the data, not proven causes.</p>
   <div class="go">
     <div class="go-col gap">
       <div class="go-k">Gaps</div>
-      <div class="go-i"><h4>Thin presence in economic analysis</h4><p>Despite a long tradition of economic research, Croatian work is rarely cited in Economic Surveys and country profiles.</p></div>
-      <div class="go-i"><h4>Output not published in English</h4><p>A substantial body of valuable research stays out of reach of OECD analysts because it is neither published nor translated into English.</p></div>
-      <div class="go-i"><h4>Low visibility in STI documents</h4><p>Croatia is weakly represented in the Science, Technology and Innovation Outlook — a key document for positioning research policy.</p></div>
+      <div class="go-i"><h4>Few Croatian sources in reports about Croatia</h4><p>Only 28 of the 79 OECD publications about Croatia (35%) cite any of the Croatian articles in this set.</p></div>
+      <div class="go-i"><h4>Contributors come mostly from the administration</h4><p>Of the 116 people from Croatia named in OECD publications about Croatia, 74% work in ministries, agencies or other public bodies, and 17% in universities or research institutes.</p></div>
+      <div class="go-i"><h4>What the method cannot see</h4><p>The set covers articles with a DOI that Overton could match. Research published only in Croatian, or without a DOI, is probably under-represented, but this exhibition cannot measure by how much.<a class="ref" href="#s25">25</a></p></div>
     </div>
     <div class="go-col op">
       <div class="go-k">Openings</div>
-      <div class="go-i"><h4>Growth in education policy</h4><p>Citation of Croatian research is rising in OECD education documents, particularly around PISA analysis and curricular reform.</p></div>
-      <div class="go-i"><h4>Accession as a catalyst</h4><p>Accession reviews necessarily analyse Croatian policy — a structural opening for domestic expertise to become more visible.</p></div>
-      <div class="go-i"><h4>A regional position for the institute</h4><p>IRMO can position itself as a regional expert on South East Europe in the OECD context, filling a gap in regional analysis.</p></div>
+      <div class="go-i"><h4>Recent reports cite more Croatian research</h4><p>The two publications that cite the most Croatian articles are among the newest: the <em>Economic Survey</em> 2026 (13 articles) and <em>Education and Skills in Croatia</em> 2025 (10).</p></div>
+      <div class="go-i"><h4>Croatian work is used beyond Croatia</h4><p>73% of the cited Croatian articles appear only in OECD reports about other countries or general themes, where they serve as expert evidence.</p></div>
+      <div class="go-i"><h4>Accession may raise demand</h4><p>Accession reviews require in-depth analysis of Croatian policy, which may create more demand for domestic research. Whether this lasts after accession remains to be seen.</p></div>
     </div>
+  </div>
+  <div class="aside" style="margin-left:0;margin-top:56px">
+    <strong>How to read these numbers</strong>
+    A citation shows that OECD analysts used a work. It does not show that the work shaped a policy. Overton's coverage of policy documents is broad but incomplete, and the counts depend on how DOIs and affiliations were matched in the export of 25 February 2026.<a class="ref" href="#s25">25</a>
   </div>
   <div class="recs">
     <h3>Recommendations for the research community</h3>
     <p>Drawn from the visibility count and the gaps identified above.</p>
     <div class="rows" style="margin-top:40px">
-      <div class="row"><div class="row-n">01</div><div><h3>Track Overton systematically</h3></div><div><p>Introduce regular monitoring of Croatian institutions in the policy database as part of research impact evaluation.</p></div></div>
-      <div class="row"><div class="row-n">02</div><div><h3>A strategy for publishing in English</h3></div><div><p>Prioritise international publication in fields where domestic expertise is strong and visibility is weak.</p></div></div>
-      <div class="row"><div class="row-n">03</div><div><h3>Engage the directorates</h3></div><div><p>Contact the relevant OECD directorates directly and take part in public consultations.</p></div></div>
-      <div class="row"><div class="row-n">04</div><div><h3>Publish open access</h3></div><div><p>Openly available work is markedly more visible in policy databases. Use DABAR and CROSBI consistently.</p></div></div>
+      <div class="row"><div class="row-n">01</div><div><h3>Monitor policy citations</h3></div><div><p>Track citations of Croatian research in policy documents regularly, with tools such as Overton, while keeping their coverage limits in mind.</p></div></div>
+      <div class="row"><div class="row-n">02</div><div><h3>Make research findable</h3></div><div><p>English abstracts, DOIs and clear metadata make Croatian research easier to find, especially in fields where domestic expertise is strong.</p></div></div>
+      <div class="row"><div class="row-n">03</div><div><h3>Engage the directorates</h3></div><div><p>When the OECD reviews a Croatian policy area, offer relevant research to the responsible directorate and take part in public consultations.</p></div></div>
+      <div class="row"><div class="row-n">04</div><div><h3>Publish openly</h3></div><div><p>Deposit work in DABAR and CROSBI. Openly available, well-described research is easier for analysts to find and use.</p></div></div>
     </div>
   </div>
 </section>
@@ -840,9 +879,19 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     <li id="s25">Overton, export of 25 February 2026 (filters <em>From Source = OECD</em>, <em>Cites selected DOIs</em>); internal working material of the IRMO Library. <a href="https://app.overton.io" target="_blank" rel="noopener">app.overton.io</a></li>
     <li id="s25b">IRMO, institutional presentation (PDF). <a href="https://www.tepsa.eu/wp-content/uploads/2023/11/Presentation-IRMO.pdf" target="_blank" rel="noopener">tepsa.eu</a></li>
     <li id="s26">Lehtonen, <em>Harder governance built on soft foundations</em>, Journal of Environmental Policy &amp; Planning. <a href="https://www.tandfonline.com/doi/full/10.1080/1523908X.2020.1793746" target="_blank" rel="noopener">tandfonline.com</a></li>
+<li id="s27">Education International, <em>Academics express concern about PISA</em> (open letter to Andreas Schleicher, May 2014). <a href="https://www.ei-ie.org/en/item/19269:academics-express-concern-about-pisa" target="_blank" rel="noopener">ei-ie.org</a></li>
+<li id="s28">Government of the Republic of Croatia, <em>OECD</em> (accession timeline, session material, September 2023). <a href="https://vlada.gov.hr/UserDocsImages//2016/Sjednice/2023/Rujan/251%20sjednica%20VRH//OECD.pdf" target="_blank" rel="noopener">vlada.gov.hr</a></li>
+<li id="s29">Dnevnik.hr, <em>Slovenija uskratila potporu hrvatskom članstvu u OECD-u</em> (2017). <a href="https://dnevnik.hr/vijesti/svijet/slovenija-uskratila-potporu-hrvatskom-clanstvu-u-oecd-u---488254.html" target="_blank" rel="noopener">dnevnik.hr</a></li>
+<li id="s30">tportal, <em>Hrvatska blizu članstva u OECD-u</em>, 30 January 2026. <a href="https://www.tportal.hr/biznis/clanak/hrvatska-blizu-clanstva-u-oecd-u-potvdujemo-da-smo-medu-cetrdesetak-najnaprednijih-ekonomija-20260130" target="_blank" rel="noopener">tportal.hr</a></li>
+<li id="s31">Government of the Republic of Croatia, <em>OECD</em> (accession status page, checked November 2026). <a href="https://vlada.gov.hr/oecd-46073/46073" target="_blank" rel="noopener">vlada.gov.hr</a></li>
+<li id="s32">Lider, <em>Where is Croatia's entry into the OECD stuck?</em>, 17 June 2026. <a href="https://en.lider.media/2026/06/17/where-is-croatias-entry-into-the-oecd-stuck/" target="_blank" rel="noopener">lider.media</a></li>
+<li id="s33">OECD, <em>OECD data, publications and analysis become freely accessible</em> (press release, July 2024); California Digital Library, <em>OECD publications become open access</em> (25 July 2024). <a href="https://www.oecd.org/en/about/news/press-releases/2024/07/oecd-data-publications-and-analysis-become-freely-accessible.html" target="_blank" rel="noopener">oecd.org</a> · <a href="https://cdlib.org/cdlinfo/2024/07/25/oecd-publications-become-open-access/" target="_blank" rel="noopener">cdlib.org</a></li>
+<li id="s34">NCES, <em>Program for International Student Assessment (PISA)</em> (cycle: every three years, four-year cycle after 2025). <a href="https://nces.ed.gov/surveys/pisa/" target="_blank" rel="noopener">nces.ed.gov</a></li>
+<li id="s35">OECD / European Observatory on Health Systems and Policies, <em>State of Health in the EU: Country Health Profiles</em>. <a href="https://www.oecd.org/en/publications/serials/state-of-health-in-the-eu_g1g83527.html" target="_blank" rel="noopener">oecd.org</a></li>
+
   </ol>
   <div class="colo">
-    <p>This digital exhibition is prepared by the Library of the Institute for Development and International Relations, Zagreb. It is not an OECD publication, was not produced with the Organisation and does not express its views. All cited material belongs to its rights holders under their own terms of use. Bibliometric data: Overton export, 25 February 2026 · Other facts checked against the listed sources, September 2026. Set in Bricolage Grotesque, IBM Plex Sans and IBM Plex Mono.</p>
+    <p>This digital exhibition is prepared by the Library of the Institute for Development and International Relations, Zagreb. It is not an OECD publication, was not produced with the Organisation and does not express its views. All cited material belongs to its rights holders under their own terms of use. Bibliometric data: Overton export, 25 February 2026 · Other facts checked against the listed sources, November 2026. Set in Bricolage Grotesque, IBM Plex Sans and IBM Plex Mono.</p>
     <nav aria-label="Links">
       <a href="https://www.irmo.hr" target="_blank" rel="noopener">IRMO</a>
       <a href="https://www.oecd.org/en/publications.html" target="_blank" rel="noopener">OECD Publications</a>
@@ -898,7 +947,7 @@ var withPpl=R1.filter(function(p){return p.people&&p.people.length;});
 var pplSet={};R1.forEach(function(p){(p.people||[]).forEach(function(x){pplSet[x.name]=1;});});
 var outOnly=R2.filter(function(a){return !a.hr_citers;}).length;
 function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
-set('mkPub',R1.length);set('mkArt',R2.length);set('sPub',R1.length);set('sPpl',Object.keys(pplSet).length+' people');set('sPplPub',withPpl.length);set('sArt',R2.length);set('sOut',outOnly);
+set('mkPub',R1.length);set('mkArt',R2.length);set('sPub',R1.length);set('sPpl',Object.keys(pplSet).length+' people');set('sPplPub',withPpl.length);set('sArt',R2.length);(function(){var d={};R2.forEach(function(a){(a.citers||[]).forEach(function(c){d[c.doi]=1;});});set('sDocs',Object.keys(d).length+' OECD documents');})();set('sOut',outOnly);
 
 /* ── mirror chart ── */
 (function(){
@@ -1002,6 +1051,7 @@ function r1(opt){
   });
   if(!L1.length){strip.innerHTML='<div class="none" style="margin:auto">No publications match.</div>';document.getElementById('ix1cap').innerHTML='';document.getElementById('ix1detail').innerHTML='';idx1=-1;navState();return;}
   var keep=L1.findIndex(function(p){return p.doi===a1;});
+  scrubBuild();
   idx1=-1;sel1(keep>=0?keep:0,false,true);
 }
 function centerOn(i,smooth){
@@ -1009,6 +1059,7 @@ function centerOn(i,smooth){
   var swn=parseFloat(cs.getPropertyValue('--swn'))||sw,x=pad;
   for(var j=0;j<i;j++)x+=((L1[j]&&seriesOf(L1[j])&&seriesOf(L1[j]).note)?swn:sw)+gap;
   x+=cw/2-strip.clientWidth/2;
+  progScroll=Date.now()+(smooth&&!REDUCE?700:80);
   strip.scrollTo({left:Math.max(0,x),behavior:smooth&&!REDUCE?'smooth':'auto'});
 }
 function navState(){document.getElementById('ix1prev').disabled=idx1<=0;document.getElementById('ix1next').disabled=idx1<0||idx1>=L1.length-1;}
@@ -1020,7 +1071,7 @@ function sel1(i,user,instant){
   if(items[idx1])items[idx1].setAttribute('aria-pressed','false');
   idx1=i;var b=items[i],p=L1[i];a1=p.doi;
   b.classList.add('on');b.setAttribute('aria-pressed','true');
-  centerOn(i,!instant);navState();
+  centerOn(i,!instant);navState();scrubSync();
   var np=uniqPeople(p).length,nc=(p.cites||[]).length;
   var cap=document.getElementById('ix1cap');
   var S=seriesOf(p),T=dispT(p),sl='';
@@ -1054,11 +1105,42 @@ pressGroup('ix1f',function(v){f1=v;r1({anim:true});});
 pressGroup('ix1dec',function(v){dec1=v;r1({anim:true});});
 document.getElementById('ix1sort').onclick=function(){s1=s1==='year'?'people':'year';this.textContent=s1==='year'?'Sort: by year':'Sort: most people';r1({anim:true});};
 document.getElementById('ix1q').addEventListener('input',function(){r1({anim:true});});
+
+/* shelf scrubber, drag and free scroll */
+var progScroll=0,rng=document.getElementById('ix1range');
+function scrubBuild(){
+  var ticks=document.getElementById('ix1ticks'),years=document.getElementById('ix1years');
+  ticks.innerHTML='';years.innerHTML='';
+  document.getElementById('ix1scrub').hidden=L1.length<2;
+  rng.max=Math.max(0,L1.length-1);
+  L1.forEach(function(p){var S=seriesOf(p),i=document.createElement('i');if(S){i.style.setProperty('--c',S.c);if(S.note)i.className='note';}ticks.appendChild(i);});
+  if(s1!=='year'||L1.length<2)return;
+  var last=null,n=L1.length;
+  L1.forEach(function(p,k){var y=+p.y;var mark=last===null||(Math.floor(y/5)!==Math.floor(last/5));
+    if(mark){var s=document.createElement('span');s.textContent=p.y;s.style.left=(n>1?k/(n-1)*100:0)+'%';years.appendChild(s);}last=y;});
+  var sp=[].slice.call(years.children),prev=-99;sp.forEach(function(s){var l=parseFloat(s.style.left);if(l-prev<6)s.remove();else prev=l;});
+}
+function scrubSync(){rng.value=idx1;var ts=document.getElementById('ix1ticks').children;for(var k=0;k<ts.length;k++)ts[k].classList.toggle('on',k===idx1);
+  rng.setAttribute('aria-valuetext',L1[idx1]?dispT(L1[idx1])+', '+L1[idx1].y:'');}
+rng.addEventListener('input',function(){var v=+rng.value;if(v!==idx1)sel1(v,true,true);});
+function nearestCenter(){var r=strip.getBoundingClientRect(),cx=r.left+r.width/2,best=-1,bd=1e9;
+  for(var k=0;k<strip.children.length;k++){var c=strip.children[k].getBoundingClientRect();if(!c.width)continue;var d=Math.abs((c.left+c.right)/2-cx);if(c.left<=cx&&c.right>=cx){d=-1;}if(d<bd){bd=d;best=k;}}return best;}
+var scrT;
+strip.addEventListener('scroll',function(){if(Date.now()<progScroll||dragging)return;clearTimeout(scrT);
+  scrT=setTimeout(function(){if(Date.now()<progScroll)return;var k=nearestCenter();if(k>=0&&k!==idx1)sel1(k,true);else if(k===idx1)centerOn(k,true);},140);},{passive:true});
+var dragging=false,dX=0,dS=0,moved=0;
+strip.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;dragging=true;moved=0;dX=e.clientX;dS=strip.scrollLeft;});
+window.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-dX;moved=Math.max(moved,Math.abs(dx));if(moved>4){strip.classList.add('dragging');hideZoom();}strip.scrollLeft=dS-dx;});
+window.addEventListener('pointerup',function(){if(!dragging)return;dragging=false;var wasDrag=moved>4;setTimeout(function(){strip.classList.remove('dragging');},0);
+  if(wasDrag){var k=nearestCenter();if(k>=0)sel1(k,true);}});
+strip.addEventListener('click',function(e){if(moved>4){e.stopPropagation();e.preventDefault();}},true);
 document.getElementById('ix1prev').onclick=function(){sel1(idx1-1,true);};
 document.getElementById('ix1next').onclick=function(){sel1(idx1+1,true);};
 strip.addEventListener('keydown',function(e){
   if(e.key==='ArrowRight'){e.preventDefault();sel1(idx1+1,true);}
   else if(e.key==='ArrowLeft'){e.preventDefault();sel1(idx1-1,true);}
+  else if(e.key==='PageDown'){e.preventDefault();sel1(Math.min(L1.length-1,idx1+10),true);}
+  else if(e.key==='PageUp'){e.preventDefault();sel1(Math.max(0,idx1-10),true);}
   else if(e.key==='Home'){e.preventDefault();sel1(0,true);}
   else if(e.key==='End'){e.preventDefault();sel1(L1.length-1,true);}
 });
