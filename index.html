@@ -451,6 +451,44 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
 .colo nav{display:flex;flex-wrap:wrap;gap:4px 20px}
 .colo nav a{font-family:var(--mono);font-size:13px;min-height:44px;display:inline-flex;align-items:center}
 
+/* critique additions */
+.case{margin-top:72px;padding:40px;background:var(--paper);border-radius:24px;box-shadow:0 1px 0 var(--rule)}
+.case-k{font-family:var(--mono);font-size:13px;color:var(--orange-ink);letter-spacing:.04em}
+.case h3{margin:8px 0 28px;font-family:var(--display);font-weight:800;font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;line-height:1.05}
+.case-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px 56px}
+.case-steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink)}
+.case-steps li{position:relative;padding:0 0 22px 24px;font-size:16px;color:var(--ink2)}
+.case-steps li::before{content:'';position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.case-steps b{display:block;font-family:var(--display);font-size:20px;color:var(--ink);margin-bottom:2px}
+.case-q p{margin:0 0 16px;font-size:17px;color:var(--ink2)}
+.case-m{font-weight:600;color:var(--ink) !important}
+@media (max-width:640px){.case{padding:24px}}
+.lag-tg{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 24px}
+.lag-note{margin:18px 0 0;max-width:820px;font-size:15px;color:var(--ink2);padding:14px 16px;border-left:3px solid var(--orange);background:rgba(226,88,26,.06)}
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 64px;margin-top:56px}
+.meth h3{margin:0 0 8px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.meth h4{margin:24px 0 6px;font-size:18px;font-weight:600}
+.meth p,.meth li{font-size:15px;color:var(--ink2)}
+.meth p{margin:0}
+.meth ul{margin:0;padding-left:18px}
+.meth li{margin-bottom:6px}
+
+
+/* ── 3D layer ── */
+html{background:var(--ground)}
+html.is3d body{background:transparent}
+.bg3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block}
+html.is3d #mirror{display:none}
+.mirror3d{position:relative;cursor:move}
+.mirror3d canvas{display:block;width:100%}
+.sp-stage.is3d .spines{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+.sp-stage.is3d::after{display:none}
+.shelf3d{flex:1;min-width:0;height:440px;cursor:grab;outline:none;border-radius:16px;touch-action:pan-y}
+.shelf3d.dragging{cursor:grabbing}
+.shelf3d:focus-visible{box-shadow:0 0 0 3px var(--orange)}
+.shelf3d canvas{display:block}
+.tog3d{flex:0 0 auto;font-family:var(--mono);font-size:12px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--muted);cursor:pointer;margin-left:8px}
+.tog3d[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 /* ── motion ── */
 .lic,.go{overflow-x:clip}
 .js .room-head::before{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
@@ -500,8 +538,9 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
   <div class="wrap bar-in">
     <a class="bar-home" href="#top">Croatia <span>in the OECD mirror</span></a>
     <nav class="bar-rooms" aria-label="Rooms">
-      <a href="#context">I</a><a href="#holdings">II</a><a href="#making">III</a><a href="#rights">IV</a><a href="#users">V</a><a href="#analysis">VI</a><a href="#citations">VII</a><a href="#openings">VIII</a><a href="#apparatus">Sources</a><span class="bar-ind" id="barInd" aria-hidden="true"></span>
+      <a href="#context">I</a><a href="#holdings">II</a><a href="#making">III</a><a href="#rights">IV</a><a href="#users">V</a><a href="#analysis">VI</a><a href="#citations">VII</a><a href="#openings">VIII</a><a href="#method">Method</a><a href="#apparatus">Sources</a><span class="bar-ind" id="barInd" aria-hidden="true"></span>
     </nav>
+    <button class="tog3d" id="tog3d" type="button" aria-pressed="false" title="Turn the 3D view on or off" hidden>3D</button>
   </div>
   <div class="bar-progress" id="prog"></div>
 </header>
@@ -509,7 +548,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
 <main id="top">
 
 <section class="hero wrap">
-  <div class="hero-meta"><span>IRMO Library — digital exhibition, 2026</span><span>From data to policy</span></div>
+  <div class="hero-meta"><span>IRMO Library — digital exhibition, 2026 · last updated 3 December 2026</span><span><a href="#hr-sazetak" lang="hr">Sažetak na hrvatskom</a> · <a href="#analysis">Skip to the data (VI–VIII)</a> · <a href="#method">Method</a></span></div>
   <h1><span class="b">Croatia</span> in the<br>OECD <span class="o">mirror</span></h1>
   <div class="hero-sub">
     <p>An exhibition about the OECD's information resources, and about how visible Croatian research is inside international policy documents. How a publication is made, what may be done with it, who uses it — and where Croatian scholarship appears in that collection, and where it is missing.</p>
@@ -521,9 +560,13 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     <span>below the line — <span id="mkArt">316</span> Croatian-authored articles the OECD cites, by year<span class="dot o" style="margin-right:0"></span></span>
   </div>
   <svg id="mirror" viewBox="0 0 1344 690" role="img" aria-label="Mirror chart: above a horizontal line, OECD publications about Croatia stacked by year; below it, Croatian-authored articles cited by the OECD stacked by year. Curves cross the line wherever a publication about Croatia cites one of the articles."></svg>
-  <div class="mirror-note">Each curve is a citation: a publication above the line citing a Croatian article below it. Articles published before 1985 are gathered at the left edge. Source: Overton export, 25 February 2026.<a class="ref" href="#s25">25</a></div>
+  <div class="mirror-note">Each curve is a citation: a publication above the line citing a Croatian article below it. Articles published before 1985 are gathered at the left edge. The two halves count different things, publications above and articles below, so their heights are not directly comparable. Source: Overton export, 25 February 2026.<a class="ref" href="#s25">25</a></div>
 
-  <p class="sentence">The OECD has published <b class="b" id="sPub">79</b> titles about Croatia. <b class="b" id="sPpl">116 people</b> from Croatia are named in <b class="b" id="sPplPub">19</b> of them. Looking the other way, <b class="o" id="sDocs">310 OECD documents</b> cite <b class="o" id="sArt">316</b> articles with Croatian authors, and <b class="o" id="sOut">232</b> of those articles are cited only in publications about other countries.</p>
+  <p class="sentence">The OECD has published <b class="b" id="sPub">79</b> titles about Croatia: <span id="sRep">49</span> reports and studies and <span id="sNote">30</span> short country notes. <b class="b" id="sPpl">116 people</b> from Croatia are named in <b class="b" id="sPplPub">19</b> of them, <span id="sAuth">21</span> as co-authors or signatories and most of the rest in acknowledgements. Looking the other way, <b class="o" id="sDocs">310 OECD documents</b> cite <b class="o" id="sArt">316</b> articles with Croatian authors, and <b class="o" id="sOut">232</b> of those articles are cited only in publications about other countries.</p>
+  <div class="aside hr-sum" id="hr-sazetak" lang="hr" style="margin-left:0;margin-top:64px;max-width:900px">
+    <strong>Sažetak na hrvatskom</strong>
+    Izložba Knjižnice IRMO-a prikazuje OECD-ove informacijske izvore i vidljivost hrvatske znanosti u dokumentima OECD-a, i to u dva smjera. Prvi: 79 OECD-ovih naslova o Hrvatskoj (49 izvještaja i studija te 30 kratkih bilješki o zemlji) i 116 osoba iz Hrvatske koje se u njima navode, većinom u zahvalama. Drugi: 316 znanstvenih radova s hrvatskim autorima koje citira 310 OECD-ovih dokumenata; 73 % tih radova citirano je samo u izvještajima o drugim zemljama i temama. Podaci potječu iz Overtona (izvoz od 25. veljače 2026.) i pokazuju da su radovi korišteni, a ne da su utjecali na politike. Bez usporedbe s drugim zemljama ne govore je li hrvatska vidljivost velika ili mala. Tekst izložbe je na engleskom; <a href="#method">metodologija i ograničenja</a> opisani su na kraju i na hrvatskom.
+  </div>
 </section>
 
 <!-- I -->
@@ -554,7 +597,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
 
   <div class="aside" style="margin-top:48px">
     <strong>A critical note</strong>
-    The OECD's influence rests on rankings, comparisons and peer review, and the same tools draw criticism. In 2014, nearly 100 academics warned in an open letter that PISA league tables push countries towards more standardised testing and short-term reforms.<a class="ref" href="#s27">27</a> The OECD's work programme is set and funded by its member governments, and its recommendations reflect what they can agree on. OECD reports are an authoritative source, but not a neutral one.
+    The OECD's influence rests on rankings, comparisons and peer review, and the same tools draw criticism. In 2014, nearly 100 academics warned in an open letter that PISA league tables push countries towards more standardised testing and short-term reforms.<a class="ref" href="#s27">27</a> The OECD's work programme is set and funded by its member governments, and its recommendations reflect what they can agree on. Political scientists also describe the OECD as a "policy ideas generator" whose comparisons and "best practices" spread particular reform models, and critics argue that these often favour market-oriented solutions.<a class="ref" href="#s36">36</a> How accountable this kind of soft, non-binding governance is remains debated.<a class="ref" href="#s26">26</a> OECD reports are an authoritative source, but not a neutral one.
   </div>
 
   <div class="split-text">
@@ -563,6 +606,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
       <p>Accession discussions were opened on 25 January 2022 by decision of the OECD Council, and the accession Roadmap (C/MIN(2022)23/FINAL) was adopted at the Ministerial Council on 10 June 2022.<a class="ref" href="#s21">21</a><a class="ref" href="#s22">22</a></p>
       <p>Croatia's laws, policies and practices are reviewed by 25 OECD committees, from education and health to corporate governance and anti-bribery. Each committee must give a positive opinion before the Council can decide, unanimously, to invite a country to join.<a class="ref" href="#s28">28</a><a class="ref" href="#s32">32</a></p>
       <p>According to the Government, Croatia has met the conditions in 21 of the 25 committees and in all 26 subcommittees. The reform of state-owned enterprises was one of the last open issues.<a class="ref" href="#s31">31</a><a class="ref" href="#s32">32</a></p>
+      <p>Membership has costs and obligations. Every member pays an assessed contribution to the core budget: 30% of it is shared equally and 70% according to the size of each economy.<a class="ref" href="#s37">37</a> Members also accept the OECD's legal instruments and regular peer reviews. Much of this overlaps with what Croatia already does as an EU member, for example in the European Semester's annual country reports, so OECD membership adds a second, partly parallel layer of external review.</p>
       <div class="status">Status checked in November 2026: Croatia has not yet been invited to join the OECD.</div>
     </div>
   </div>
@@ -714,12 +758,27 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     <div class="room-num">V</div>
     <div><div class="room-kicker">Room V · In practice</div><h2>How researchers and policy makers use OECD sources</h2></div>
   </div>
-  <p class="room-lead">Four typical scenarios in research and policy work — testing hypotheses, benchmarking policy, arguing a case in policy processes, and mediating access. The examples are illustrative.</p>
+  <p class="room-lead">Four typical scenarios in research and policy work — testing hypotheses, benchmarking policy, arguing a case in policy processes, and mediating access. The four scenarios are illustrative; the case that follows is a real one.</p>
   <div class="rows">
     <div class="row"><div class="row-n">01</div><div><div class="row-k">Academic researchers</div><h3>Comparative policy analysis</h3></div><div><p>OECD data supports cross-country studies, longitudinal trend analysis and tests of how well particular policy approaches work.</p><div class="via">via Data Explorer · MSTI · Education at a Glance</div></div></div>
     <div class="row"><div class="row-n">02</div><div><div class="row-k">Policy makers</div><h3>Benchmarking and policy borrowing</h3></div><div><p>Ministries and agencies use OECD reviews and recommendations as external legitimation for reform and as comparison with member practice. The recommendations are not legally binding.<a class="ref" href="#s26">26</a></p><div class="via">via Economic Surveys · Going for Growth · Policy Briefs</div></div></div>
     <div class="row"><div class="row-n">03</div><div><div class="row-k">Institutes and think tanks</div><h3>Policy analysis and advocacy</h3></div><div><p>Organisations such as IRMO use OECD data to position recommendations, contextualise research and communicate with decision makers.</p><div class="via">via Data Explorer · Better Life Index · STI Outlook</div></div></div>
     <div class="row"><div class="row-n">04</div><div><div class="row-k">Librarians and information specialists</div><h3>Knowledge management and information literacy</h3></div><div><p>The library teaches users the sources, organises access, advises on licensing and citation, and supports work with the API and statistical databases.</p><div class="via">via OECD API · Overton · CROSBI / DABAR</div></div></div>
+  </div>
+  <div class="case">
+    <div class="case-k">A Croatian case · state-owned enterprises</div>
+    <h3>What happens when an OECD standard is adopted</h3>
+    <div class="case-cols">
+      <ol class="case-steps">
+        <li><b>July 2020</b>On entering the ERM II exchange-rate mechanism, Croatia commits to align the governance of its state-owned enterprises with the OECD Guidelines on Corporate Governance of SOEs.<a class="ref" href="#s38">38</a></li>
+        <li><b>June 2021</b>An OECD review of Croatian state-owned enterprises sets out 11 recommendations; the Government adopts an action plan to implement them.<a class="ref" href="#s38">38</a></li>
+        <li><b>July 2025</b>Parliament adopts the Act on Legal Entities Owned by the Republic of Croatia and the Act on the Centre for Restructuring and Sale, presented as in line with OECD standards and later among the last open accession issues.<a class="ref" href="#s39">39</a><a class="ref" href="#s32">32</a></li>
+      </ol>
+      <div class="case-q">
+        <p>Croatian economists Davorin Pavelić and Valentina Vučković find that the reforms improved supervisory boards, reporting and monitoring, but left structural problems in place: no hard budget constraints, public-policy goals that are disclosed but not ranked, and some 500 county- and city-owned companies outside the new law. In their words, the procedural reforms are "necessary but insufficient".<a class="ref" href="#s40">40</a></p>
+        <p class="case-m">The lesson for readers of OECD documents: an OECD standard can anchor a reform, but adopting it on paper does not settle whether it works in practice.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -729,7 +788,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     <div class="room-num">VI</div>
     <div><div class="room-kicker">Room VI · Interactive · Direction one</div><h2>The shelf of OECD publications about Croatia</h2></div>
   </div>
-  <p class="room-lead">Every OECD publication about Croatia, as a spine on a shelf. Pull one out to see its cover, who from Croatia is named among its contributors, and which Croatian research it cites.</p>
+  <p class="room-lead">Every OECD publication about Croatia, as a spine on a shelf. Pull one out to see its cover, who from Croatia is named among its contributors, and which Croatian research it cites. The shelf mixes 49 reports and studies with 30 short country notes (the thin white spines), which are often extracts from larger OECD series rather than separate books.</p>
   <div class="ix-tools">
     <label class="search"><span class="sr" style="position:absolute;left:-9999px">Search publications</span>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -794,10 +853,12 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
       <div class="lag" id="lag">
         <h3 class="lag-q">How long does a Croatian article take to reach the OECD?</h3>
         <p class="lag-sub">Each dot is one of the 316 Croatian articles cited by the OECD, placed by the number of years between its publication and the first OECD publication that cited it. Orange dots are articles cited in an OECD report about Croatia. Point at a dot to see the article; click it to open it.</p>
+        <div class="lag-tg" role="group" aria-label="Which articles to show" id="lagtg"><button class="chip" type="button" data-v="all" aria-pressed="true">All cited articles</button><button class="chip" type="button" data-v="2015" aria-pressed="false">Published up to 2015</button></div>
         <div class="lag-stats" id="lagstats"></div>
         <div class="lag-chart" id="lagchart"><div class="lag-tip" id="lagtip" aria-hidden="true"></div></div>
         <div class="lag-x" id="lagx" aria-hidden="true"></div>
         <div class="lag-xt"><span>Years from publication of the Croatian article to its first OECD citation</span><span><span class="dot o" style="margin-left:0"></span>cited in a report about Croatia <span class="dot g"></span>cited only in other OECD reports</span></div>
+        <p class="lag-note"><b>Read with care.</b> Recent articles have had little time to be cited, and Overton covers recent OECD documents better than older ones. Both effects make the typical wait look shorter than it really is. Among articles published up to 2015, which have had at least ten years, the typical wait is <span id="lagmed15">8</span> years.</p>
       </div>
       <div class="ar-head" aria-hidden="true"><span>Croatian article: authors, title, journal</span><span></span><span>OECD publications that cite it</span></div>
       <ol class="ar-list" id="ix2left"></ol>
@@ -817,14 +878,15 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
   <div class="go">
     <div class="go-col gap">
       <div class="go-k">Gaps</div>
-      <div class="go-i"><h4>Few Croatian sources in reports about Croatia</h4><p>Only 28 of the 79 OECD publications about Croatia (35%) cite any of the Croatian articles in this set.</p></div>
-      <div class="go-i"><h4>Contributors come mostly from the administration</h4><p>Of the 116 people from Croatia named in OECD publications about Croatia, 74% work in ministries, agencies or other public bodies, and 17% in universities or research institutes.</p></div>
+      <div class="go-i"><h4>Few Croatian sources in reports about Croatia</h4><p>Only 22 of the 49 OECD reports and studies about Croatia (45%), and 6 of the 30 country notes, cite any of the Croatian articles in this set.</p></div>
+      <div class="go-i"><h4>Few Croatian co-authors</h4><p>Of the 116 people from Croatia named in these publications, 21 appear as co-authors or foreword co-signatories. Most are thanked for consultations (60) or coordinated the review (33). By workplace, 74% are in ministries, agencies or other public bodies, and 17% in universities or research institutes.</p></div>
+      <div class="go-i"><h4>No benchmark yet</h4><p>The exhibition does not compare Croatia with similar countries, so it cannot say whether these numbers are high or low. A comparison with, for example, Slovenia or Slovakia would be the most useful next step.</p></div>
       <div class="go-i"><h4>What the method cannot see</h4><p>The set covers articles with a DOI that Overton could match. Research published only in Croatian, or without a DOI, is probably under-represented, but this exhibition cannot measure by how much.<a class="ref" href="#s25">25</a></p></div>
     </div>
     <div class="go-col op">
       <div class="go-k">Openings</div>
       <div class="go-i"><h4>Recent reports cite more Croatian research</h4><p>The two publications that cite the most Croatian articles are among the newest: the <em>Economic Survey</em> 2026 (13 articles) and <em>Education and Skills in Croatia</em> 2025 (10).</p></div>
-      <div class="go-i"><h4>Croatian work is used beyond Croatia</h4><p>73% of the cited Croatian articles appear only in OECD reports about other countries or general themes, where they serve as expert evidence.</p></div>
+      <div class="go-i"><h4>Croatian work is used beyond Croatia</h4><p>73% of the cited Croatian articles appear only in OECD reports about other countries or general themes, where they serve as expert evidence. The same figure also means that reports about Croatia use relatively little domestic research.</p></div>
       <div class="go-i"><h4>Accession may raise demand</h4><p>Accession reviews require in-depth analysis of Croatian policy, which may create more demand for domestic research. Whether this lasts after accession remains to be seen.</p></div>
     </div>
   </div>
@@ -845,6 +907,49 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
 </section>
 
 </main>
+
+<section class="room wrap" id="method">
+  <div class="room-head">
+    <div class="room-num">§</div>
+    <div><div class="room-kicker">Method and limits</div><h2>How the data was gathered, and what it cannot show</h2></div>
+  </div>
+  <div class="meth">
+    <div class="meth-col">
+      <h3>English</h3>
+      <h4>OECD publications about Croatia (Room VI)</h4>
+      <p>A list of <b>79</b> titles compiled by the IRMO Library: <b>49</b> reports and studies and <b>30</b> country notes. Country notes are short documents, often extracts from larger OECD series such as PISA or the Health Profiles, and they inflate the count if read as separate books. People from Croatia were taken from the front matter (author lists, forewords, acknowledgements) and sorted by role: co-author or signatory (21), expert comments (3), review coordination (33), consultation and thanks (60). Some people have more than one role. Series were assigned from title words and may contain errors.</p>
+      <h4>Croatian articles cited by the OECD (Room VII)</h4>
+      <p>An Overton export of <b>25 February 2026</b> of scholarly works linked to Croatia and cited in OECD documents indexed by Overton: <b>316</b> works (286 journal articles, the rest chapters, books and reports) cited in <b>310</b> OECD documents. For 263 works the export names a Croatian institution; for <b>53</b> it names none, and these need checking by hand. Some works have mostly foreign co-authors, so "Croatian article" means a work with at least one Croatian link, not a work by Croatian researchers alone.<a class="ref" href="#s25">25</a></p>
+      <h4>Limits</h4>
+      <ul>
+        <li><b>Citation is not influence.</b> A citation shows that OECD analysts used a work, not that it shaped a policy.</li>
+        <li><b>Coverage.</b> Overton covers policy documents broadly but not completely, and recent documents better than older ones. Works without a DOI, or published only in Croatian, are probably under-represented.</li>
+        <li><b>Time.</b> Recent articles have had little time to be cited, so waiting times are biased downwards (Room VII).</li>
+        <li><b>No benchmark.</b> Without the same analysis for other countries, the counts cannot show whether Croatian visibility is high or low.</li>
+        <li><b>A snapshot.</b> The data stops in February 2026; the accession status was checked in November 2026.</li>
+      </ul>
+      <h4>About IRMO</h4>
+      <p>The exhibition was made by the IRMO Library, so IRMO's own work is marked. The set contains 3 OECD publications with IRMO contributors and 1 cited IRMO article, counted on the same terms as everything else.</p>
+    </div>
+    <div class="meth-col" lang="hr">
+      <h3>Hrvatski</h3>
+      <h4>OECD-ove publikacije o Hrvatskoj (soba VI)</h4>
+      <p>Popis od <b>79</b> naslova koji je sastavila Knjižnica IRMO-a: <b>49</b> izvještaja i studija te <b>30</b> bilješki o zemlji. Bilješke su kratki dokumenti, često izvadci iz većih OECD-ovih serija (PISA, zdravstveni profili), pa bi ih bilo pogrešno brojiti kao zasebne knjige. Osobe iz Hrvatske preuzete su iz uvodnih dijelova publikacija (popisi autora, predgovori, zahvale) i razvrstane po ulozi: suautor ili supotpisnik (21), stručni komentari (3), koordinacija recenzije (33), konzultacije i zahvale (60). Neke osobe imaju više uloga. Nizovi su određeni prema riječima u naslovu i mogu sadržavati pogreške.</p>
+      <h4>Hrvatski radovi koje citira OECD (soba VII)</h4>
+      <p>Izvoz iz Overtona od <b>25. veljače 2026.</b>: znanstveni radovi povezani s Hrvatskom koje citiraju OECD-ovi dokumenti indeksirani u Overtonu. Ukupno <b>316</b> radova (286 članaka u časopisima, ostalo poglavlja, knjige i izvještaji) koje citira <b>310</b> OECD-ovih dokumenata. Za 263 rada izvoz navodi hrvatsku ustanovu, a za <b>53</b> ne navodi nijednu, pa ih treba ručno provjeriti. Neki radovi imaju pretežno strane suautore, pa „hrvatski rad" znači rad s barem jednom poveznicom s Hrvatskom.</p>
+      <h4>Ograničenja</h4>
+      <ul>
+        <li><b>Citat nije utjecaj.</b> Citat pokazuje da su analitičari OECD-a koristili rad, a ne da je on oblikovao politiku.</li>
+        <li><b>Pokrivenost.</b> Overton široko, ali ne potpuno pokriva dokumente politika, i bolje novije nego starije. Radovi bez DOI-ja ili objavljeni samo na hrvatskom vjerojatno su podzastupljeni.</li>
+        <li><b>Vrijeme.</b> Noviji radovi još nisu imali vremena biti citirani, pa je vrijeme čekanja u sobi VII sustavno podcijenjeno.</li>
+        <li><b>Nema usporedbe.</b> Bez iste analize za druge zemlje brojke ne pokazuju je li hrvatska vidljivost velika ili mala.</li>
+        <li><b>Presjek stanja.</b> Podaci su iz veljače 2026., a status pristupanja provjeren je u studenome 2026.</li>
+      </ul>
+      <h4>O IRMO-u</h4>
+      <p>Izložbu je izradila Knjižnica IRMO-a, pa su IRMO-ovi radovi posebno označeni. U skupu su 3 OECD-ove publikacije s IRMO-ovim suradnicima i 1 citirani IRMO-ov rad, a brojeni su po istim pravilima kao i svi ostali.</p>
+    </div>
+  </div>
+</section>
 
 <footer class="src wrap" id="apparatus">
   <div class="room-head">
@@ -881,17 +986,22 @@ code{font-family:var(--mono);font-size:.86em;background:var(--rule2);padding:1px
     <li id="s26">Lehtonen, <em>Harder governance built on soft foundations</em>, Journal of Environmental Policy &amp; Planning. <a href="https://www.tandfonline.com/doi/full/10.1080/1523908X.2020.1793746" target="_blank" rel="noopener">tandfonline.com</a></li>
 <li id="s27">Education International, <em>Academics express concern about PISA</em> (open letter to Andreas Schleicher, May 2014). <a href="https://www.ei-ie.org/en/item/19269:academics-express-concern-about-pisa" target="_blank" rel="noopener">ei-ie.org</a></li>
 <li id="s28">Government of the Republic of Croatia, <em>OECD</em> (accession timeline, session material, September 2023). <a href="https://vlada.gov.hr/UserDocsImages//2016/Sjednice/2023/Rujan/251%20sjednica%20VRH//OECD.pdf" target="_blank" rel="noopener">vlada.gov.hr</a></li>
-<li id="s29">Dnevnik.hr, <em>Slovenija uskratila potporu hrvatskom članstvu u OECD-u</em> (2017). <a href="https://dnevnik.hr/vijesti/svijet/slovenija-uskratila-potporu-hrvatskom-clanstvu-u-oecd-u---488254.html" target="_blank" rel="noopener">dnevnik.hr</a></li>
+<li id="s29">Dnevnik.hr, <em>Slovenija uskratila potporu hrvatskom članstvu u OECD-u</em> (undated; the context indicates 2017). <a href="https://dnevnik.hr/vijesti/svijet/slovenija-uskratila-potporu-hrvatskom-clanstvu-u-oecd-u---488254.html" target="_blank" rel="noopener">dnevnik.hr</a></li>
 <li id="s30">tportal, <em>Hrvatska blizu članstva u OECD-u</em>, 30 January 2026. <a href="https://www.tportal.hr/biznis/clanak/hrvatska-blizu-clanstva-u-oecd-u-potvdujemo-da-smo-medu-cetrdesetak-najnaprednijih-ekonomija-20260130" target="_blank" rel="noopener">tportal.hr</a></li>
 <li id="s31">Government of the Republic of Croatia, <em>OECD</em> (accession status page, checked November 2026). <a href="https://vlada.gov.hr/oecd-46073/46073" target="_blank" rel="noopener">vlada.gov.hr</a></li>
 <li id="s32">Lider, <em>Where is Croatia's entry into the OECD stuck?</em>, 17 June 2026. <a href="https://en.lider.media/2026/06/17/where-is-croatias-entry-into-the-oecd-stuck/" target="_blank" rel="noopener">lider.media</a></li>
 <li id="s33">OECD, <em>OECD data, publications and analysis become freely accessible</em> (press release, July 2024); California Digital Library, <em>OECD publications become open access</em> (25 July 2024). <a href="https://www.oecd.org/en/about/news/press-releases/2024/07/oecd-data-publications-and-analysis-become-freely-accessible.html" target="_blank" rel="noopener">oecd.org</a> · <a href="https://cdlib.org/cdlinfo/2024/07/25/oecd-publications-become-open-access/" target="_blank" rel="noopener">cdlib.org</a></li>
 <li id="s34">NCES, <em>Program for International Student Assessment (PISA)</em> (cycle: every three years, four-year cycle after 2025). <a href="https://nces.ed.gov/surveys/pisa/" target="_blank" rel="noopener">nces.ed.gov</a></li>
 <li id="s35">OECD / European Observatory on Health Systems and Policies, <em>State of Health in the EU: Country Health Profiles</em>. <a href="https://www.oecd.org/en/publications/serials/state-of-health-in-the-eu_g1g83527.html" target="_blank" rel="noopener">oecd.org</a></li>
+<li id="s36">Mahon, R. and McBride, S. (eds), <em>The OECD and Transnational Governance</em>, Vancouver: UBC Press, 2008. <a href="https://ubcpress.ca/the-oecd-and-transnational-governance" target="_blank" rel="noopener">ubcpress.ca</a></li>
+<li id="s37">OECD, <em>Member countries' budget contributions</em>; OECD Council, C(2017)73 (30% base fee, 70% by relative national income). <a href="https://www.oecd.org/en/about/budget/member-countries-budget-contributions.html" target="_blank" rel="noopener">oecd.org</a> · <a href="https://one.oecd.org/document/C(2017)73/en/pdf" target="_blank" rel="noopener">one.oecd.org</a></li>
+<li id="s38">OECD, <em>Despite recent reforms, OECD says Croatia should take further action to improve corporate governance of its state-owned enterprise sector</em> (press release, June 2021). <a href="https://www.oecd.org/en/about/news/press-releases/2021/06/croatia-take-action-improve-corporate-governance-state-owned-entreprise-sector.html" target="_blank" rel="noopener">oecd.org</a></li>
+<li id="s39">Ministry of Finance of the Republic of Croatia, <em>Croatia and OECD</em> (checked December 2026). <a href="https://mfin.gov.hr/highlights-2848/croatia-and-oecd/4121" target="_blank" rel="noopener">mfin.gov.hr</a></li>
+<li id="s40">Pavelić, D. and Vučković, V., "Why Corporate Governance in Croatian SOEs Might Not Reach High-Performance Equilibrium Despite the Institutional Reform Efforts: The Case Study of the Energy Sector", <em>Economic Review: Journal of Economics and Business</em> 23(2), 2025. <a href="https://doi.org/10.51558/2303-680X.2025.23.2.105" target="_blank" rel="noopener">doi.org/10.51558/2303-680X.2025.23.2.105</a></li>
 
   </ol>
   <div class="colo">
-    <p>This digital exhibition is prepared by the Library of the Institute for Development and International Relations, Zagreb. It is not an OECD publication, was not produced with the Organisation and does not express its views. All cited material belongs to its rights holders under their own terms of use. Bibliometric data: Overton export, 25 February 2026 · Other facts checked against the listed sources, November 2026. Set in Bricolage Grotesque, IBM Plex Sans and IBM Plex Mono.</p>
+    <p>This digital exhibition is prepared by the Library of the Institute for Development and International Relations, Zagreb. It is not an OECD publication, was not produced with the Organisation and does not express its views. All cited material belongs to its rights holders under their own terms of use. Bibliometric data: Overton export, 25 February 2026 · Other facts checked against the listed sources, November–December 2026. Set in Bricolage Grotesque, IBM Plex Sans and IBM Plex Mono.</p>
     <nav aria-label="Links">
       <a href="https://www.irmo.hr" target="_blank" rel="noopener">IRMO</a>
       <a href="https://www.oecd.org/en/publications.html" target="_blank" rel="noopener">OECD Publications</a>
@@ -932,7 +1042,7 @@ function replay(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classLis
   function mark(sel,stagger){document.querySelectorAll(sel).forEach(function(group){
     var kids=stagger?[].slice.call(group.children):[group];
     kids.forEach(function(k,i){k.classList.add('rv');if(stagger)k.style.setProperty('--d',(i*0.09)+'s');});});}
-  mark('#lag,#rk,.room-lead,.split-text,.tabs,#holds,.aside,.ix-tools,.legend,.stage,.decades,.sp-stage,.sp-detail,.recs > h3,.recs > p,.band-in,.sentence,.src ol,.mirror-key,#mirror,.mirror-note',false);
+  mark('.case,.meth,#lag,#rk,.room-lead,.split-text,.tabs,#holds,.aside,.ix-tools,.legend,.stage,.decades,.sp-stage,.sp-detail,.recs > h3,.recs > p,.band-in,.sentence,.src ol,.mirror-key,#mirror,.mirror-note',false);
   mark('.facts,.rows',true);
   document.querySelectorAll('.proc .proc-s').forEach(function(s,i){s.classList.add('rv');s.style.setProperty('--d',(i*0.15)+'s');});
   var targets=document.querySelectorAll('.rv,.room-head,.tl,.proc,.lic,.go');
@@ -947,7 +1057,7 @@ var withPpl=R1.filter(function(p){return p.people&&p.people.length;});
 var pplSet={};R1.forEach(function(p){(p.people||[]).forEach(function(x){pplSet[x.name]=1;});});
 var outOnly=R2.filter(function(a){return !a.hr_citers;}).length;
 function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
-set('mkPub',R1.length);set('mkArt',R2.length);set('sPub',R1.length);set('sPpl',Object.keys(pplSet).length+' people');set('sPplPub',withPpl.length);set('sArt',R2.length);(function(){var d={};R2.forEach(function(a){(a.citers||[]).forEach(function(c){d[c.doi]=1;});});set('sDocs',Object.keys(d).length+' OECD documents');})();set('sOut',outOnly);
+set('mkPub',R1.length);set('mkArt',R2.length);set('sPub',R1.length);set('sPpl',Object.keys(pplSet).length+' people');(function(){var rep=R1.filter(function(p){return p.kind!=='Bilješka o zemlji';}).length;set('sRep',rep);set('sNote',R1.length-rep);var au={};R1.forEach(function(p){(p.people||[]).forEach(function(x){if(/Suautorstvo|Supotpis/.test(x.role))au[x.name]=1;});});set('sAuth',Object.keys(au).length);})();set('sPplPub',withPpl.length);set('sArt',R2.length);(function(){var d={};R2.forEach(function(a){(a.citers||[]).forEach(function(c){d[c.doi]=1;});});set('sDocs',Object.keys(d).length+' OECD documents');})();set('sOut',outOnly);
 
 /* ── mirror chart ── */
 (function(){
@@ -1052,6 +1162,7 @@ function r1(opt){
   if(!L1.length){strip.innerHTML='<div class="none" style="margin:auto">No publications match.</div>';document.getElementById('ix1cap').innerHTML='';document.getElementById('ix1detail').innerHTML='';idx1=-1;navState();return;}
   var keep=L1.findIndex(function(p){return p.doi===a1;});
   scrubBuild();
+  if(shelf3d)shelf3d.build();
   idx1=-1;sel1(keep>=0?keep:0,false,true);
 }
 function centerOn(i,smooth){
@@ -1071,7 +1182,7 @@ function sel1(i,user,instant){
   if(items[idx1])items[idx1].setAttribute('aria-pressed','false');
   idx1=i;var b=items[i],p=L1[i];a1=p.doi;
   b.classList.add('on');b.setAttribute('aria-pressed','true');
-  centerOn(i,!instant);navState();scrubSync();
+  centerOn(i,!instant);navState();scrubSync();if(shelf3d)shelf3d.select(i,instant);
   var np=uniqPeople(p).length,nc=(p.cites||[]).length;
   var cap=document.getElementById('ix1cap');
   var S=seriesOf(p),T=dispT(p),sl='';
@@ -1153,7 +1264,7 @@ R2.forEach(function(a,i){a._i=i;(a.citers||[]).forEach(function(c){var d=DOCS[c.
   var nHr=R2.filter(function(a){return a.hr_citers>0;}).length,nOut=R2.length-nHr;
   var pHr=Math.round(nHr/R2.length*100),pOut=100-pHr;
   document.getElementById('rksum').innerHTML=
-    '<p>Of the <b>'+R2.length+'</b> Croatian articles that the OECD cites, <b>'+pOut+'%</b> appear only in OECD reports about other countries and themes, and <b style="color:var(--orange-ink)">'+pHr+'%</b> in OECD reports about Croatia. They travel further than you might expect.</p>'+
+    '<p>Of the <b>'+R2.length+'</b> Croatian articles that the OECD cites, <b>'+pOut+'%</b> appear only in OECD reports about other countries and themes, and <b style="color:var(--orange-ink)">'+pHr+'%</b> in OECD reports about Croatia. This can be read two ways: Croatian research is used as general evidence well beyond Croatia, but OECD reports about Croatia draw on relatively little of it. Without comparable figures for other countries, neither reading can yet be tested.</p>'+
     '<div class="rk-split" role="img" aria-label="'+pHr+'% of Croatian articles cited in OECD reports about Croatia, '+pOut+'% cited only in other OECD reports">'+
       '<div class="h" style="flex:'+nHr+'">'+pHr+'% cited in reports about Croatia</div>'+
       '<div class="o" style="flex:'+nOut+';transition-delay:.25s">'+pOut+'% cited only in reports on other countries and themes</div></div>'+
@@ -1217,18 +1328,20 @@ function dDoc(d){
   if(window.innerWidth<=1000)el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 /* ── Room VII: years from publication to first OECD citation ── */
-(function(){
+var lagCut='all';
+function lagRender(){
   var cols=[];for(var i=0;i<16;i++)cols.push([]);
-  R2.forEach(function(a){var ys=(a.citers||[]).map(function(c){return +c.y;}).filter(function(y){return y>0;});
+  R2.forEach(function(a){if(lagCut==='2015'&&+a.y>2015)return;var ys=(a.citers||[]).map(function(c){return +c.y;}).filter(function(y){return y>0;});
     if(!ys.length||!(+a.y))return;a._first=Math.min.apply(null,ys);a._lag=Math.max(0,a._first-(+a.y));cols[Math.min(a._lag,15)].push(a);});
   var all=[].concat.apply([],cols),lags=all.map(function(a){return a._lag;}).sort(function(x,y){return x-y;});
   var med=lags[Math.floor(lags.length/2)];
   var same=cols[0].length,late=cols[15].length,within5=all.filter(function(a){return a._lag<=5;}).length,N=all.length,pc=function(n){return Math.round(n/N*100);};
   document.getElementById('lagstats').innerHTML=
     '<div class="lag-st"><b>'+med+' years</b><span>is the typical wait between a Croatian article’s publication and its first OECD citation</span></div>'+
-    '<div class="lag-st"><b style="color:var(--orange-ink)">'+pc(within5)+'%</b><span>of the '+N+' cited Croatian articles were first cited by the OECD within five years of publication ('+within5+' articles)</span></div>'+
-    '<div class="lag-st"><b>'+pc(late)+'%</b><span>of the '+N+' cited Croatian articles waited 15 years or more for their first OECD citation ('+late+' articles)</span></div>';
+    '<div class="lag-st"><b style="color:var(--orange-ink)">'+pc(within5)+'%</b><span>of the '+N+' cited Croatian articles'+(lagCut==='2015'?' published up to 2015':'')+' were first cited by the OECD within five years of publication ('+within5+' articles)</span></div>'+
+    '<div class="lag-st"><b>'+pc(late)+'%</b><span>of the '+N+' cited Croatian articles'+(lagCut==='2015'?' published up to 2015':'')+' waited 15 years or more for their first OECD citation ('+late+' articles)</span></div>';
   var chart=document.getElementById('lagchart'),tip=document.getElementById('lagtip'),x=document.getElementById('lagx');
+  chart.querySelectorAll('.lag-col').forEach(function(c){c.remove();});x.innerHTML='';
   cols.forEach(function(list,ci){
     list.sort(function(a,b){return (b.hr_citers>0)-(a.hr_citers>0)||(a.y<b.y?-1:1);});
     var col=document.createElement('div');col.className='lag-col'+(ci===med?' med':'');
@@ -1247,7 +1360,10 @@ function dDoc(d){
     chart.appendChild(col);
     x.insertAdjacentHTML('beforeend','<span'+(ci===med?' class="med"':'')+'>'+(ci===0?'0':ci===15?'15+':ci)+(ci===med?'<small>typical</small>':'')+'</span>');
   });
-})();
+}
+lagRender();
+(function(){var c=[];R2.forEach(function(a){if(+a.y>2015)return;var ys=(a.citers||[]).map(function(x){return +x.y;}).filter(Boolean);if(ys.length)c.push(Math.max(0,Math.min.apply(null,ys)-(+a.y)));});c.sort(function(a,b){return a-b;});var el=document.getElementById('lagmed15');if(el&&c.length)el.textContent=c[Math.floor(c.length/2)];})();
+pressGroup('lagtg',function(v){lagCut=v;lagRender();if(typeof lagMark==='function')lagMark();var q=document.getElementById('ix2q');if(q&&(q.value||f2!=='all'))r2();});
 function lagMark(){document.querySelectorAll('#lagchart .lag-d').forEach(function(d){d.classList.toggle('on',d.dataset.doi===a2);});}
 function lagFilter(match){var c=document.getElementById('lagchart');if(!c)return;c.classList.toggle('filtering',!!match);
   c.querySelectorAll('.lag-d').forEach(function(d){d.classList.toggle('off',!!match&&!match[d.dataset.doi]);});}
@@ -1258,6 +1374,249 @@ document.getElementById('ix2q').addEventListener('input',function(){lim=20;r2({f
 document.getElementById('ix2more').onclick=function(){var f=lim;lim+=20;r2({from:f});};
 
 r1();r2();
+
+/* ── 3D layer (desktop only; 2D stays as fallback) ── */
+var shelf3d=null;
+(function(){
+  var PREF_KEY='oecd-mirror-3d';
+  function pref(){try{return localStorage.getItem(PREF_KEY);}catch(e){return null;}}
+  function setPref(v){try{localStorage.setItem(PREF_KEY,v);}catch(e){}}
+  var eligible=window.matchMedia('(min-width: 900px) and (hover: hover)').matches&&!REDUCE&&pref()!=='off';
+  var hasGL=(function(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')));}catch(e){return false;}})();
+  var tg=document.getElementById('tog3d');
+  if(tg){
+    tg.hidden=!(hasGL&&window.matchMedia('(min-width: 900px) and (hover: hover)').matches&&!REDUCE);
+    tg.setAttribute('aria-pressed',eligible&&hasGL?'true':'false');
+    tg.onclick=function(){setPref(tg.getAttribute('aria-pressed')==='true'?'off':'on');location.reload();};
+  }
+  if(!eligible||!hasGL)return;
+  var s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  s.onload=function(){try{init3D();}catch(e){console.warn('3D disabled',e);document.documentElement.classList.remove('is3d');}};
+  s.onerror=function(){if(tg)tg.hidden=true;};
+  document.head.appendChild(s);
+
+  var THEME={'t-edu':'#1F45C9','t-health':'#0B5F85','t-invest':'#0E6E5A','t-env':'#566E10','t-gov':'#5B34B8','t-econ':'#8E2A52','t-other':'#2B303A'};
+  function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#F4F4F1';}
+  function ease(a,b,k){return a+(b-a)*k;}
+  function onScreen(el,cb){var io=new IntersectionObserver(function(es){cb(es[0].isIntersecting);},{rootMargin:'120px 0px'});io.observe(el);}
+
+  function init3D(){
+    if(!window.THREE)return;
+    document.documentElement.classList.add('is3d');
+    initBackground();
+    initMirror();
+    shelf3d=initShelf();
+    shelf3d.build();
+    if(idx1>=0)shelf3d.select(idx1,true);
+  }
+
+  /* ---------- 1. background corridor ---------- */
+  function initBackground(){
+    var cv=document.createElement('canvas');cv.className='bg3d';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
+    var R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));
+    var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,1,0.1,120);
+    S.fog=new THREE.Fog(0xF4F4F1,8,46);
+    var lineMat=function(c,o){return new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o});};
+    var grid=new THREE.GridHelper(240,120,0x0E1116,0x0E1116);grid.material.transparent=true;grid.material.opacity=.07;grid.position.y=-3.2;grid.position.z=-110;S.add(grid);
+    var ceil=grid.clone();ceil.position.y=6;ceil.material=grid.material.clone();ceil.material.opacity=.035;S.add(ceil);
+    var frames=new THREE.Group();S.add(frames);
+    var cols=[0x0E1116,0x0E1116,0x1F45C9,0xE2581A];
+    for(var i=0;i<70;i++){
+      var w=1.2+Math.random()*2.4,h=w*(1.1+Math.random()*.5);
+      var g=new THREE.EdgesGeometry(new THREE.PlaneGeometry(w,h));
+      var side=i%2?1:-1,col=cols[i%4];
+      var m=new THREE.LineSegments(g,lineMat(col,col===0x0E1116?.09:.16));
+      m.position.set(side*(4.5+Math.random()*5),-1+Math.random()*4.5,-i*2.6-4);
+      m.rotation.y=-side*(0.9+Math.random()*.4);
+      frames.add(m);
+      if(i%3===0){var pm=new THREE.Mesh(new THREE.PlaneGeometry(w*.92,h*.92),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:col===0x0E1116?.012:.025,side:THREE.DoubleSide}));pm.position.copy(m.position);pm.rotation.copy(m.rotation);frames.add(pm);}
+    }
+    var mx=0,my=0,need=true,lastGround='';
+    function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();need=true;}
+    addEventListener('resize',size);size();
+    addEventListener('scroll',function(){need=true;},{passive:true});
+    addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;need=true;},{passive:true});
+    var cz=0,cx=0,cy=0;
+    (function loop(){
+      requestAnimationFrame(loop);
+      var g=cssVar('--ground');if(g!==lastGround){lastGround=g;S.fog.color.set(g);need=true;}
+      var d=document.documentElement,p=scrollY/Math.max(1,d.scrollHeight-innerHeight);
+      var tz=-p*170,tx=mx*.8,ty=.6-my*.5;
+      if(!need&&Math.abs(cz-tz)<.01&&Math.abs(cx-tx)<.005)return;
+      need=false;cz=ease(cz,tz,.12);cx=ease(cx,tx,.08);cy=ease(cy,ty,.08);
+      C.position.set(cx,cy,cz);C.lookAt(cx*.3,cy-.2,cz-10);R.render(S,C);
+      if(Math.abs(cz-tz)>.01||Math.abs(cx-tx)>.005)need=true;
+    })();
+  }
+
+  /* ---------- 2. hero mirror in 3D ---------- */
+  function initMirror(){
+    var svg=document.getElementById('mirror');if(!svg)return;
+    var box=document.createElement('div');box.className='mirror3d';box.setAttribute('role','img');box.setAttribute('aria-label',svg.getAttribute('aria-label'));
+    svg.after(box);
+    var R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(R.domElement);
+    var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(32,2,0.1,200);
+    S.add(new THREE.HemisphereLight(0xffffff,0xb9bcc4,1.05));var dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(4,10,8);S.add(dl);
+    var Y0=1985,Y1=2026,W=26;function X(y){y=+y||Y0;y=Math.min(Math.max(y,Y0),Y1);return -W/2+(y-Y0)/(Y1-Y0)*W;}
+    var py={},ay={},lk={};
+    R1.forEach(function(p){py[p.y]=(py[p.y]||0)+1;(p.cites||[]).forEach(function(c){var k=p.y+'|'+Math.max(+c.y||Y0,Y0);lk[k]=(lk[k]||0)+1;});});
+    R2.forEach(function(a){var y=Math.max(+a.y||Y0,Y0);ay[y]=(ay[y]||0)+1;});
+    var glass=new THREE.Mesh(new THREE.BoxGeometry(W+2,.06,6),new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.45,shininess:120,specular:0xffffff}));S.add(glass);
+    var edge=new THREE.LineSegments(new THREE.EdgesGeometry(glass.geometry),new THREE.LineBasicMaterial({color:0x0E1116,transparent:true,opacity:.55}));S.add(edge);
+    function dots(map,col,dir,gap,r){
+      var n=0;for(var k in map)n+=map[k];
+      var im=new THREE.InstancedMesh(new THREE.SphereGeometry(r,12,10),new THREE.MeshLambertMaterial({color:col}),n);
+      var base=[],i=0;
+      Object.keys(map).forEach(function(y){for(var j=0;j<map[y];j++){base.push({x:X(y)+((j%3)-1)*.08,y:dir*(.3+j*gap),z:((j%2)?.12:-.12),d:(+y-Y0)*.025+j*.02});i++;}});
+      S.add(im);return {im:im,base:base};
+    }
+    var P=dots(py,0x1F45C9,1,.2,.09),A=dots(ay,0xE2581A,-1,.13,.065);
+    var arcs=new THREE.Group();S.add(arcs);
+    var arcMat=new THREE.MeshBasicMaterial({color:0x0E1116,transparent:true,opacity:.38});
+    Object.keys(lk).forEach(function(k){var q=k.split('|'),xp=X(q[0]),xa=X(q[1]),n=lk[k];
+      var curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(xa,-.3,0),new THREE.Vector3((xa+xp)/2,0,1.2+Math.abs(xp-xa)*.18),new THREE.Vector3(xp,.3,0));
+      var m=new THREE.Mesh(new THREE.TubeGeometry(curve,40,.012+n*.006,6,false),arcMat);m.userData.len=1;arcs.add(m);});
+    function label(txt,x,y,z,size,color){var c=document.createElement('canvas'),g=c.getContext('2d');g.font='500 34px "IBM Plex Mono", monospace';var tw=Math.ceil(g.measureText(txt).width)+24;c.width=tw;c.height=64;g=c.getContext('2d');g.fillStyle=color||'#3A404B';g.font='500 34px "IBM Plex Mono", monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,tw/2,32);
+      var t=new THREE.CanvasTexture(c);var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));sp.scale.set(size*tw/64,size,1);sp.position.set(x,y,z);S.add(sp);return sp;}
+    [1985,1990,1995,2000,2005,2010,2015,2020,2025].forEach(function(y){label(y===1985?'≤1985':String(y),X(y),.05,3.25,.42);});
+    label('OECD publications about Croatia ↑',X(2004),3.4,0,.6,'#1F45C9');
+    label('Croatian articles cited by the OECD ↓',X(2004),-3.2,0,.6,'#B4470B');
+    var dummy=new THREE.Object3D(),t0=-1,visible=false,mx=0,my=0;
+    function size(){var w=box.clientWidth,h=Math.round(w*.46);R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();}
+    addEventListener('resize',size);size();
+    box.addEventListener('pointermove',function(e){var r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+    box.addEventListener('pointerleave',function(){mx=0;my=0;});
+    onScreen(box,function(v){visible=v;if(v)t0=performance.now();});
+    var az=0,el=0;
+    function setDots(D,t){D.base.forEach(function(b,i){var k=Math.min(1,Math.max(0,(t-b.d)/.5));k=1-Math.pow(1-k,3);dummy.position.set(b.x,b.y*k,b.z);dummy.scale.setScalar(Math.max(.001,k));dummy.updateMatrix();D.im.setMatrixAt(i,dummy.matrix);});D.im.instanceMatrix.needsUpdate=true;}
+    (function loop(now){
+      requestAnimationFrame(loop);if(!visible)return;
+      var t=(now-t0)/1000;
+      setDots(P,t);setDots(A,t);
+      var ka=Math.min(1,Math.max(0,(t-1.1)/1.2));arcMat.opacity=.38*ka;
+      var r=box.getBoundingClientRect(),prog=Math.min(1,Math.max(-1,(innerHeight/2-(r.top+r.height/2))/innerHeight));
+      az=ease(az,-.22+prog*.4+mx*.3,.06);el=ease(el,.1+prog*.1-my*.1,.06);
+      var dist=23;C.position.set(Math.sin(az)*dist*Math.cos(el),Math.sin(el)*dist+.3,Math.cos(az)*dist*Math.cos(el));C.lookAt(1.5,.2,0);
+      R.render(S,C);
+    })(performance.now());
+  }
+
+  /* ---------- 3. shelf in 3D ---------- */
+  function initShelf(){
+    var stage=document.querySelector('.sp-stage');
+    var box=document.createElement('div');box.className='shelf3d';box.tabIndex=0;
+    box.setAttribute('role','group');box.setAttribute('aria-label','3D shelf of publications. Use the left and right arrow keys, or drag, to move along it; press Enter to open the selected cover.');
+    strip.after(box);stage.classList.add('is3d');
+    var R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;box.appendChild(R.domElement);
+    var ANI=R.capabilities.getMaxAnisotropy();
+    var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,2,0.1,200);
+    S.add(new THREE.HemisphereLight(0xffffff,0xc8c2b6,.85));
+    var key=new THREE.DirectionalLight(0xffffff,.75);key.position.set(-3,9,9);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+    var sc=key.shadow.camera;sc.left=-14;sc.right=14;sc.top=8;sc.bottom=-4;sc.near=1;sc.far=40;S.add(key);S.add(key.target);
+    var group=new THREE.Group();S.add(group);
+    var plank=new THREE.Mesh(new THREE.BoxGeometry(1,.16,2.5),new THREE.MeshLambertMaterial({color:0x23262d}));plank.receiveShadow=true;plank.position.y=-.08;plank.position.z=-.2;S.add(plank);
+    var back=new THREE.Mesh(new THREE.PlaneGeometry(1,6),new THREE.ShadowMaterial({opacity:.12}));back.position.set(0,2.6,-1.35);back.receiveShadow=true;S.add(back);
+    var books=[],camX=0,tgtX=0,hover=-1,mx=0,my=0,visible=false,pageMat=new THREE.MeshLambertMaterial({color:0xF1ECE0});
+    function colOf(p){var S_=seriesOf(p);return S_?S_.c:(THEME[tc(p.th)]||'#2B303A');}
+    function spineTex(p,w,h){
+      var S_=seriesOf(p),note=S_&&S_.note,c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d'),col=colOf(p);
+      g.fillStyle=note?'#FBFAF6':col;g.fillRect(0,0,w,h);
+      if(note){g.fillStyle=col;g.fillRect(0,0,w*.12,h);}
+      var id=S_&&S_.id;g.strokeStyle='rgba(255,255,255,.22)';g.fillStyle='rgba(255,255,255,.22)';
+      if(id==='health'){for(var x=4;x<w;x+=14)g.fillRect(x,0,4,h);}
+      else if(id==='cancer'){for(var yy=6;yy<h;yy+=12)for(var xx=6;xx<w;xx+=12){g.beginPath();g.arc(xx,yy,1.8,0,7);g.fill();}}
+      else if(id==='wgb'){g.lineWidth=3;for(var k=-h;k<h;k+=12){g.beginPath();g.moveTo(0,k);g.lineTo(w,k+w);g.stroke();}}
+      else if(id==='gf'){g.lineWidth=1.5;for(var a=0;a<w;a+=14){g.beginPath();g.moveTo(a,0);g.lineTo(a,h);g.stroke();}for(var b=0;b<h;b+=14){g.beginPath();g.moveTo(0,b);g.lineTo(w,b);g.stroke();}}
+      else if(id==='beps'){g.fillStyle='rgba(255,255,255,.75)';g.fillRect(8,0,3,h);g.fillRect(w-11,0,3,h);}
+      if(id==='eco'){g.fillStyle='#fff';g.fillRect(0,56,w,5);g.fillRect(0,66,w,2);g.fillRect(0,h-66,w,2);g.fillRect(0,h-61,w,5);}
+      if(id==='rev'){g.fillStyle='#fff';g.fillRect(0,0,w,74);}
+      g.fillStyle='rgba(0,0,0,.16)';g.fillRect(w-5,0,5,h);g.fillStyle='rgba(255,255,255,.14)';g.fillRect(0,0,4,h);
+      var ink=note||id==='rev'?'#0E1116':'#fff';
+      g.fillStyle=(id==='rev')?'#0E1116':ink;g.font='500 22px "IBM Plex Mono", monospace';g.textAlign='center';g.fillText('’'+String(p.y).slice(2),w/2,44);
+      g.fillStyle=ink;g.save();g.translate(w/2,96);g.rotate(Math.PI/2);g.font='600 '+(note?26:30)+'px "Bricolage Grotesque","IBM Plex Sans",sans-serif';g.textAlign='left';g.textBaseline='middle';
+      var T=dispT(p),max=h-96-90;while(g.measureText(T).width>max&&T.length>4)T=T.slice(0,-2);if(T!==dispT(p))T=T.replace(/\s*\S?$/,'')+'…';g.fillText(T,0,0);g.restore();
+      g.font='500 16px "IBM Plex Mono", monospace';g.fillStyle=ink;g.globalAlpha=.8;g.fillText(note?'NOTE':'OECD',w/2,h-26);g.globalAlpha=1;
+      var t=new THREE.CanvasTexture(c);t.anisotropy=ANI;return t;
+    }
+    function coverTex(p,cb){
+      var c=document.createElement('canvas');c.width=520;c.height=736;var g=c.getContext('2d'),col=colOf(p);
+      function drawn(){g.fillStyle=col;g.fillRect(0,0,520,736);g.fillStyle='rgba(0,0,0,.2)';g.fillRect(0,0,22,736);
+        g.fillStyle='rgba(255,255,255,.85)';g.font='500 22px "IBM Plex Mono", monospace';g.fillText('OECD',52,64);g.textAlign='right';g.fillText(p.y,480,64);g.textAlign='left';
+        g.fillStyle='#fff';g.font='700 44px "Bricolage Grotesque","IBM Plex Sans",sans-serif';
+        var words=dispT(p).split(/\s+/),lines=[],line='';words.forEach(function(w){var tt=line?line+' '+w:w;if(g.measureText(tt).width>420){lines.push(line);line=w;}else line=tt;});lines.push(line);lines=lines.slice(0,8);
+        lines.forEach(function(l,i){g.fillText(l,52,700-(lines.length-1-i)*52);});}
+      drawn();var t=new THREE.CanvasTexture(c);t.anisotropy=ANI;cb(t);
+      if(imgOK[p.sfx]===false)return;
+      var im=new Image();im.onload=function(){imgOK[p.sfx]=true;g.clearRect(0,0,520,736);g.drawImage(im,0,0,520,736);t.needsUpdate=true;};im.onerror=function(){imgOK[p.sfx]=false;};im.src=imgBase+p.sfx+imgExt;
+    }
+    function build(){
+      books.forEach(function(b){group.remove(b.mesh);b.mesh.geometry.dispose();b.mats.forEach(function(m){if(m.map)m.map.dispose();if(m!==pageMat)m.dispose();});});books=[];
+      var x=0;
+      L1.forEach(function(p,i){
+        var S_=seriesOf(p),note=S_&&S_.note,w=note?.34:.52,h=note?2.6:3.15,d=note?2.0:2.25;
+        var col=new THREE.Color(colOf(p));
+        var cover=new THREE.MeshLambertMaterial({color:0xffffff});var backM=new THREE.MeshLambertMaterial({color:note?0xFBFAF6:col});
+        var spine=new THREE.MeshLambertMaterial({map:spineTex(p,note?72:104,note?560:680)});
+        var mats=[cover,backM,pageMat,pageMat,spine,pageMat];
+        var mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mats);mesh.castShadow=true;mesh.receiveShadow=true;
+        var bx=x+w/2;x+=w+.05;
+        mesh.position.set(bx,h/2,-.2);mesh.userData.i=i;group.add(mesh);
+        books.push({p:p,mesh:mesh,mats:mats,w:w,h:h,d:d,x:bx,cover:cover,coverDone:false,lift:0,tlift:0});
+      });
+      var total=x;plank.scale.x=total+3;plank.position.x=total/2-.05;back.scale.x=total+6;back.position.x=total/2;
+      key.position.x=camX-3;key.target.position.x=camX;
+    }
+    var sel=-1;
+    function select(i,instant){
+      sel=i;var b=books[i];if(!b)return;tgtX=b.x;if(instant)camX=tgtX;
+      if(!b.coverDone){b.coverDone=true;coverTex(b.p,function(t){b.cover.map=t;b.cover.needsUpdate=true;});}
+    }
+    function size(){var w=box.clientWidth,h=440;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();}
+    addEventListener('resize',size);size();
+    onScreen(box,function(v){visible=v;});
+    // picking
+    var ray=new THREE.Raycaster(),v2=new THREE.Vector2();
+    function pick(e){var r=R.domElement.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,C);var hit=ray.intersectObjects(group.children)[0];return hit?hit.object.userData.i:-1;}
+    var drag=false,dx0=0,cam0=0,moved=0;
+    box.addEventListener('pointerdown',function(e){if(e.button!==0)return;drag=true;moved=0;dx0=e.clientX;cam0=camX;box.setPointerCapture(e.pointerId);});
+    box.addEventListener('pointermove',function(e){var r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;
+      if(drag){var d=e.clientX-dx0;moved=Math.max(moved,Math.abs(d));if(moved>4){box.classList.add('dragging');hideZoom();tgtX=cam0-d*.018;camX=tgtX;}}
+      else{var h=pick(e);hover=h;box.style.cursor=h>=0?'pointer':'grab';
+        box.title=h>=0?dispT(L1[h])+' ('+L1[h].y+')':'';}});
+    box.addEventListener('pointerup',function(e){if(!drag)return;drag=false;box.classList.remove('dragging');
+      if(moved>4){var best=0,bd=1e9;books.forEach(function(b,k){var dd=Math.abs(b.x-camX);if(dd<bd){bd=dd;best=k;}});sel1(best,true);}
+      else{var h=pick(e);if(h>=0)sel1(h,true);}});
+    box.addEventListener('pointerleave',function(){hover=-1;mx=0;my=0;});
+    var wt;box.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();tgtX+=e.deltaX*.012;camX=tgtX;clearTimeout(wt);
+      wt=setTimeout(function(){var best=0,bd=1e9;books.forEach(function(b,k){var dd=Math.abs(b.x-camX);if(dd<bd){bd=dd;best=k;}});sel1(best,true);},180);},{passive:false});
+    box.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();sel1(Math.min(L1.length-1,idx1+1),true);}
+      else if(e.key==='ArrowLeft'){e.preventDefault();sel1(Math.max(0,idx1-1),true);}
+      else if(e.key==='PageDown'){e.preventDefault();sel1(Math.min(L1.length-1,idx1+10),true);}
+      else if(e.key==='PageUp'){e.preventDefault();sel1(Math.max(0,idx1-10),true);}
+      else if(e.key==='Home'){e.preventDefault();sel1(0,true);}
+      else if(e.key==='End'){e.preventDefault();sel1(L1.length-1,true);}
+      else if(e.key==='Enter'){var d=document.getElementById('ix1detail');if(d)d.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+    var lastT=performance.now();
+    (function loop(now){
+      requestAnimationFrame(loop);if(!visible)return;
+      var dt=Math.min(.05,(now-lastT)/1000);lastT=now;var k=1-Math.pow(.0015,dt);
+      camX=ease(camX,tgtX,k*.9);
+      books.forEach(function(b,i){
+        var on=i===sel,hv=i===hover&&!on;
+        var tz=on?1.9:(hv?.35:-.2),ty=b.h/2+(on?.35:(hv?.12:0)),tr=on?-Math.PI/2+.18+mx*.25:0,tx=b.x+(on?0:(i<sel?-.18:(sel>=0&&i>sel?.18:0)))*(Math.abs(i-sel)<4?1:0);
+        var m=b.mesh;m.position.x=ease(m.position.x,tx,k);m.position.y=ease(m.position.y,ty,k);m.position.z=ease(m.position.z,tz,k);m.rotation.y=ease(m.rotation.y,tr,k);
+        m.rotation.x=ease(m.rotation.x,on?-.04-my*.08:0,k);
+      });
+      C.position.set(camX+mx*.9,2.25-my*.5,10.2);C.lookAt(camX,1.55,0);
+      key.position.set(camX-4,9,9);key.target.position.set(camX,0,0);
+      R.render(S,C);
+    })(performance.now());
+    return {build:build,select:select};
+  }
+})();
 
 /* ── top bar: progress + active room ── */
 var prog=document.getElementById('prog'),links=[].slice.call(document.querySelectorAll('.bar-rooms a'));
