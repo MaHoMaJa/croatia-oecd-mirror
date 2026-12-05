@@ -498,6 +498,12 @@ html.is3d #mirror{display:none}
 .cl svg{display:block;width:100%;min-width:860px;height:auto;overflow:visible}
 .cl-tick{font:500 12px var(--mono);fill:#3A404B}
 .cl-band{font:500 12px var(--mono);fill:#5F6776}
+.cl-b{font:600 13px var(--sans)}
+.cl-big{font:800 22px var(--display);fill:#0E1116}
+.cl-text .cl-fine{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.cl-text .hold-tags{font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
+.cl + .cl{margin-top:40px}
+.case .cl{margin-top:28px}
 .cl-d{font:500 11.5px var(--mono);fill:#5F6776}
 .cl-t{font:700 15px var(--sans);letter-spacing:-.005em}
 .cl-ev{cursor:pointer;outline:none}
@@ -934,7 +940,7 @@ html.is3d #mirror{display:none}
     <div class="go-col op">
       <div class="go-k">Other observations</div>
       <div class="go-i"><h4>Highest counts are in recent reports</h4><p>The two publications that cite the most Croatian articles are among the newest: the <em>Economic Survey</em> 2026 (13 articles) and <em>Education and Skills in Croatia</em> 2025 (10).</p></div>
-      <div class="go-i"><h4>Most citations are in reports on other countries</h4><p>73% of the cited Croatian articles appear only in OECD reports about other countries or general themes, The same figure means that 27% are cited in reports about Croatia.</p></div>
+      <div class="go-i"><h4>Most citations are in reports on other countries</h4><p>73% of the cited Croatian articles appear only in OECD reports about other countries or general themes. The same figure means that 27% are cited in reports about Croatia.</p></div>
       <div class="go-i"><h4>Accession and domestic research</h4><p>Accession reviews require analysis of Croatian policy. Whether this increases the use of domestic research cannot be determined from these data.</p></div>
     </div>
   </div>
@@ -1161,7 +1167,7 @@ set('mkPub',R1.length);set('mkArt',R2.length);set('sPub',R1.length);set('sPpl',O
     var defs=E('defs',{},svg),pat=E('pattern',{id:'hatch'+cfg.id,width:8,height:8,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);E('line',{x1:0,y1:0,x2:0,y2:8,stroke:'#C3C7CE','stroke-width':3},pat);
     bands.querySelectorAll('rect').forEach(function(r){r.setAttribute('fill','url(#hatch'+cfg.id+')');});
     var axis=E('line',{x1:0,y1:M,x2:W,y2:M,stroke:'#0E1116','stroke-width':2,'class':'cl-axis'},svg);
-    (cfg.ticks||[]).forEach(function(t){var x=t.x;E('line',{x1:x,y1:M-5,x2:x,y2:M+5,stroke:'#0E1116','stroke-width':1.5},svg);var tx=E('text',{x:x,y:M+(t.below?22:-12),'text-anchor':'middle','class':'cl-tick'},svg);tx.textContent=t.label;});
+    (cfg.ticks||[]).forEach(function(t){var x=t.x;E('line',{x1:x,y1:M-5,x2:x,y2:M+5,stroke:'#0E1116','stroke-width':1.5},svg);var tx=E('text',{x:x,y:t.big?M-14:M+(t.below?22:-12),'text-anchor':'middle','class':t.big?'cl-tick cl-big':'cl-tick'},svg);tx.textContent=t.label;if(t.big){E('line',{x1:x,y1:M-40,x2:x,y2:M+40,stroke:'#0E1116','stroke-width':3},svg);tx.setAttribute('y',M-50);}});
     var evs=cfg.events,G=[];
     function yTop(e){return e.side==='up'?M-LV[e.lvl]:M+LV[e.lvl];}
     cfg.links.forEach(function(l){var a=evs[l[0]],b=evs[l[1]];var ya=yTop(a),yb=yTop(b);
@@ -1173,7 +1179,8 @@ set('mkPub',R1.length);set('mkArt',R2.length);set('sPub',R1.length);set('sPpl',O
       E('circle',{cx:e.x,cy:M,r:6,fill:e.future?'#fff':e.col,stroke:e.col,'stroke-width':2,'class':'cl-dot'},g);
       E('circle',{cx:e.x,cy:y,r:4,fill:e.col,'class':'cl-tip'},g);
       if(e.img){var im=E('image',{href:e.img,x:e.x-27,y:y+8,width:54,height:76,'class':'cl-img'},g);}
-      if(e.below){E('line',{x1:e.x,y1:M,x2:e.x,y2:M+40,stroke:'#8A919E','stroke-width':2,'class':'cl-stem'},g);E('image',{href:e.below.img,x:e.x-27,y:M+46,width:54,height:76,'class':'cl-img'},g);var bt=E('text',{x:e.x,y:M+142,'text-anchor':'middle','class':'cl-d'},g);bt.textContent=e.below.label;}
+      if(e.below&&e.below.img){E('line',{x1:e.x,y1:M,x2:e.x,y2:M+40,stroke:'#8A919E','stroke-width':2,'class':'cl-stem'},g);E('image',{href:e.below.img,x:e.x-27,y:M+46,width:54,height:76,'class':'cl-img'},g);var bt=E('text',{x:e.x,y:M+142,'text-anchor':'middle','class':'cl-d'},g);bt.textContent=e.below.label;}
+      else if(e.below){var by=M+(e.below.lvl===2?78:36);E('line',{x1:e.x,y1:M,x2:e.x,y2:by,stroke:e.below.col,'stroke-width':2,'class':'cl-stem'},g);E('circle',{cx:e.x,cy:by,r:3.5,fill:e.below.col},g);var bl=E('text',{x:e.x,y:by+20,'text-anchor':'middle','class':'cl-b',fill:e.below.col},g);bl.textContent=e.below.label;}
       var anchor=e.end?'end':'start',dx=e.end?-10:10,ty=up?y-22:(e.img?y+100:y+18);
       var t1=E('text',{x:e.x+dx,y:ty,'text-anchor':anchor,'class':'cl-d'},g);t1.textContent=e.date;
       var t2=E('text',{x:e.x+dx,y:ty+18,'text-anchor':anchor,'class':'cl-t',fill:e.col},g);t2.textContent=e.title;
@@ -1194,6 +1201,7 @@ set('mkPub',R1.length);set('mkArt',R2.length);set('sPub',R1.length);set('sPpl',O
     svg.addEventListener('keydown',function(k){if(k.key==='ArrowRight'||k.key==='ArrowLeft'){k.preventDefault();var o=order.indexOf(cur)+(k.key==='ArrowRight'?1:-1);o=Math.max(0,Math.min(order.length-1,o));sel(order[o]);G[order[o]].focus();}});
     sel(cfg.start||order[0]);
     if('IntersectionObserver' in window&&!REDUCE){var io=new IntersectionObserver(function(es){box.classList.toggle('in',es[0].isIntersecting);},{threshold:.15});io.observe(svg);}else box.classList.add('in');
+    return box;
   }
 
   /* Room I */
@@ -1224,6 +1232,97 @@ set('mkPub',R1.length);set('mkArt',R2.length);set('sPub',R1.length);set('sPpl',O
       events:ev,links:[[9,2,'#C8292A'],[9,3],[5,10]],ticks:ticks,
       bands:[{x0:X(2017.5),x1:X(2022.07),label:'process stalled, 2017–2022'}],bandH:20,start:9});
     aside.classList.add('cl-aside');
+  })();
+
+
+  /* helpers for the other rooms */
+  function spread(n,a,b){var o=[];for(var i=0;i<n;i++)o.push(n===1?(a+b)/2:a+(b-a)*i/(n-1));return o;}
+  function hideAll(list){list.forEach(function(el){if(el){el.hidden=true;el.style.display='none';}});}
+  function wrapP(node){var p=document.createElement('p');while(node.firstChild)p.appendChild(node.firstChild);return p;}
+
+  /* Room II */
+  (function(){
+    var sec=document.getElementById('holdings');if(!sec)return;
+    var H=[].slice.call(sec.querySelectorAll('#holds .hold'));if(!H.length)return;
+    var cov={'PUB':'79 titles about Croatia','DE':'coverage varies by dataset','PISA':'Croatia since 2006','EaG':'Croatia partly covered','HaG':'Croatian profile in a separate EU series','MSTI':'Croatian data incomplete'};
+    var theme={statistics:'Platform',education:'Education',health:'Health',innovation:'Science'};
+    var xs=spread(H.length,100,1080),B='#1F45C9',O='#B4470B',dt={'PUB':'Platform · catalogue','DE':'Platform · data','PISA':'Education · survey','EaG':'Education · annual','HaG':'Health · biennial','MSTI':'Science · database'};
+    var ev=H.map(function(h,i){var code=h.querySelector('.hold-code').textContent.trim();
+      return {x:xs[i],side:'up',lvl:i%2?3:2,end:i===H.length-1,date:dt[code]||theme[h.dataset.c]||'',title:h.querySelector('.hold-name').textContent,col:B,
+        below:{label:cov[code]||'',lvl:i%2?2:1,col:O},sideLabel:'OECD resource',nodes:[h.querySelector('.hold-desc'),h.querySelector('.hold-tags'),h.querySelector('.hold-link')]};});
+    chrono(sec,{id:'r2',after:sec.querySelector('.room-lead'),h:400,mid:210,up:'above the line — OECD resources',down:'below the line — Croatia in each resource',upShort:'OECD resource',downShort:'Croatia',
+      aria:'Six OECD resources and how Croatia is covered in each. Select one to read about it.',events:ev,links:[],ticks:[],start:0});
+    hideAll([sec.querySelector('.tabs'),sec.querySelector('#holds')]);
+  })();
+
+  /* Room IV */
+  (function(){
+    var sec=document.getElementById('rights');if(!sec)return;
+    var before=[].slice.call(sec.querySelectorAll('.lic-side.before li')),after=[].slice.call(sec.querySelectorAll('.lic-side.after li'));
+    var fb=sec.querySelector('.lic-side.before .lic-fine'),fa=sec.querySelector('.lic-side.after .lic-fine');
+    var tB=['Non-commercial translation','Commercial translation','Larger extracts: CCC','Some CC material','PISA: CC BY-NC-SA','IEA: own regime'];
+    var tA=['Any reuse','Adapt and translate','All publication types','Attribution','Disclaimer','Third-party material','NC or ND exceptions'];
+    var col={yes:'#1F45C9',no:'#C8292A',warn:'#5F6776'},ev=[];
+    function add(list,titles,x0,x1,side,fine){var xs=spread(list.length,x0,x1),uL=0,dL=0;
+      list.forEach(function(li,i){var k=li.className,up=k==='yes',lvl=up?[2,3,4][uL++%3]:[1,2,3,4][dL++%4];
+        var p=document.createElement('p');p.innerHTML=li.querySelector('span:last-child').innerHTML;
+        var f=fine?fine.cloneNode(true):null;if(f)f.classList.add('cl-fine');
+        ev.push({x:xs[i],side:up?'up':'down',lvl:lvl,end:xs[i]>1040,date:(up?'✓ permitted':k==='no'?'✕ restricted':'! condition'),title:titles[i],col:col[k],sideLabel:side==='before'?'Legacy regime':'Open access regime, CC BY 4.0',nodes:[p,f]});});}
+    add(before,tB,60,520,'before',fb);add(after,tA,680,1140,'after',fa);
+    chrono(sec,{id:'r4',after:sec.querySelector('.room-lead'),h:520,mid:250,up:'above the line — what is permitted',down:'below the line — conditions and restrictions',upShort:'Permitted',downShort:'Condition',
+      aria:'Licensing of OECD material before and after 1 July 2024. Select an item to read it.',events:ev,links:[],ticks:[{x:600,label:'1 July 2024',big:true}],
+      bands:[],start:0});
+    hideAll([sec.querySelector('.lic')]);
+  })();
+
+  /* Room V */
+  (function(){
+    var sec=document.getElementById('users');if(!sec)return;
+    var rows=[].slice.call(sec.querySelectorAll('.rows > .row')),B='#1F45C9',O='#B4470B',G='#5F6776';
+    var xs=spread(rows.length,170,1030);
+    var ev=rows.map(function(r,i){var ps=[].slice.call(r.querySelectorAll('p')),via=r.querySelector('.via');
+      var label=via?via.textContent.replace(/^via\s*/,''):'';
+      return {x:xs[i],side:'up',lvl:[2,3,2,4][i]||2,end:i===rows.length-1,date:r.querySelector('.row-k').textContent,title:r.querySelector('h3').textContent,col:B,below:{label:label,lvl:i%2?2:1,col:G},sideLabel:'Illustrative use',nodes:ps};});
+    chrono(sec,{id:'r5a',after:sec.querySelector('.room-lead'),h:420,mid:240,up:'above the line — who uses OECD sources',down:'below the line — sources typically used',upShort:'User group',downShort:'Sources',
+      aria:'Four illustrative uses of OECD sources. Select one to read about it.',events:ev,links:[],ticks:[],start:0});
+    hideAll([sec.querySelector('.rows')]);
+    var c=sec.querySelector('.case');if(!c)return;
+    var li=[].slice.call(c.querySelectorAll('.case-steps li')),q=c.querySelectorAll('.case-q p'),concl=c.querySelector('.case-m');
+    function liP(i){var x=li[i].cloneNode(true);x.querySelector('b').remove();return wrapP(x);}
+    var X=function(y){return 80+(y-2020)/(2026-2020)*1040;};
+    var ev2=[
+      {x:X(2020.55),side:'down',lvl:2,date:'July 2020',title:'ERM II commitment',col:O,nodes:[liP(0)]},
+      {x:X(2021.42),side:'up',lvl:2,date:'June 2021',title:'OECD review: 11 recommendations',col:B,nodes:[liP(1)]},
+      {x:X(2021.5),side:'down',lvl:3,date:'June 2021',title:'Government action plan',col:O,nodes:[liP(1)]},
+      {x:X(2025.55),side:'down',lvl:2,end:true,date:'July 2025',title:'Two SOE acts adopted',col:O,nodes:[liP(2)]},
+      {x:X(2025.75),side:'up',lvl:3,end:true,date:'2025',title:'Assessment: “necessary but insufficient”',col:G,sideLabel:'Independent assessment (Croatian economists)',nodes:[q[0]]}
+    ];
+    var box2=chrono(sec,{id:'r5b',after:c.querySelector('h3'),h:380,mid:190,up:'above the line — OECD and independent assessment',down:'below the line — Croatian government and parliament',upShort:'OECD',downShort:'Croatia',
+      aria:'State-owned enterprise reform in Croatia, 2020–2025. Select a step to read about it.',events:ev2,links:[[0,1],[1,2],[3,4,'#5F6776']],
+      ticks:[2020,2021,2022,2023,2024,2025].map(function(y){return {x:X(y),label:String(y),below:true};}),start:0});
+    var cc=c.querySelector('.case-cols');if(concl&&cc){cc.after(concl);}hideAll([cc]);
+  })();
+
+  /* Room VIII */
+  (function(){
+    var sec=document.getElementById('openings');if(!sec)return;
+    var it=[].slice.call(sec.querySelectorAll('.go-i')),aside=sec.querySelector('.aside');
+    var byH=function(s){return it.filter(function(i){return i.querySelector('h4').textContent.indexOf(s)===0;})[0];};
+    var body=function(i){return i?i.querySelector('p'):null;};
+    var B='#1F45C9',O='#B4470B',G='#5F6776';
+    var ev=[
+      {x:110,side:'up',lvl:2,date:'reports about Croatia',title:'45% cite Croatian articles',col:O,nodes:[body(byH('Croatian sources'))]},
+      {x:390,side:'up',lvl:3,date:'people named',title:'21 of 116 as co-authors',col:O,nodes:[body(byH('Croatian co-authors'))]},
+      {x:670,side:'up',lvl:2,date:'by publication',title:'Highest counts in 2025–2026',col:O,nodes:[body(byH('Highest counts'))]},
+      {x:950,side:'up',lvl:3,date:'cited articles',title:'73% only in reports on other countries',col:O,end:true,nodes:[body(byH('Most citations'))]},
+      {x:200,side:'down',lvl:2,date:'limit',title:'No benchmark country',col:G,nodes:[body(byH('No benchmark'))]},
+      {x:480,side:'down',lvl:3,date:'limit',title:'Coverage: DOI, language',col:G,nodes:[body(byH('What the method'))]},
+      {x:760,side:'down',lvl:2,date:'limit',title:'Citation is not influence',col:G,nodes:[aside]},
+      {x:1040,side:'down',lvl:3,end:true,date:'open question',title:'Effect of accession',col:G,nodes:[body(byH('Accession'))]}
+    ];
+    chrono(sec,{id:'r8',after:sec.querySelector('.room-lead'),h:440,mid:220,up:'above the line — what the data shows',down:'below the line — what it cannot show',upShort:'Finding',downShort:'Limit',
+      aria:'Findings of the exhibition and the limits that qualify them. Select an item to read it.',events:ev,links:[[0,4],[1,4],[2,5],[3,6]],ticks:[],start:0});
+    hideAll([sec.querySelector('.go'),aside]);
   })();
 
   /* Room III */
